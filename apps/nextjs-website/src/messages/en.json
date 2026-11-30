@@ -132,7 +132,7 @@
       "title": "Webinar Certificates",
       "warning": "Why can't I see my certificate?",
       "cta": "Download certificate",
-      "body": "Certificates for webinars held before November 2026 are not available.<br></br><br></br>Please note: to obtain certificates for new webinars, you must enable monitoring in the <strong>Consents and privacy</strong> section and watch at least 80% of the webinar.<br></br><br></br>If you need assistance, please contact us: <mail>webinar@developer.pagopa.it</mail>",
+      "body": "Certificates are only available for webinars held from <strong>December 2026</strong> onwards and are issued if:<ul><li>you have enabled monitoring in the <strong>Consents and privacy</strong> section (on the side);</li><li>you have watched at least <strong>80%</strong> of the webinar.</li></ul><strong>Have you already met these requirements?</strong> Issuing your certificate may take a few minutes: try refreshing the page shortly.<br></br><br></br>If the issue persists, please contact us at <mail>webinar@developer.pagopa.it</mail>.",
       "certificate": {
         "title": "CERTIFICATE",
         "subtitle": "OF PARTICIPATION",

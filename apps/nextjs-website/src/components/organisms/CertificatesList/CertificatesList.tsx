@@ -170,6 +170,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
           }
         >
           <Typography
+            component='div'
             color={palette.text.primary}
             fontWeight={400}
             fontSize={'14px'}
@@ -180,6 +181,8 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
               strong: (chunks) => <strong>{chunks}</strong>,
               br: () => <br></br>,
               mail: (chunks) => <a href={`mailto:${chunks}`}>{chunks}</a>,
+              ul: (chunks) => <ul style={{ paddingLeft: '24px' }}>{chunks}</ul>,
+              li: (chunks) => <li>{chunks}</li>,
             })}
           </Typography>
         </GenericAlertBanner>
