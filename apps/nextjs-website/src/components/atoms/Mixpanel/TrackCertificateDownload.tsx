@@ -11,6 +11,6 @@ export const trackCertificateDownloadRequested = (
       webinar_name: webinarName,
     });
   } catch {
-    // Allow the certificate download to continue if tracking fails.
+    // Mixpanel is not initialized
   }
 };

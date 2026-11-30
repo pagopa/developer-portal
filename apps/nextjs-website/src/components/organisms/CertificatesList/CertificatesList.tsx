@@ -109,7 +109,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       endIcon: <DownloadIcon />,
       onClick: () => {
         trackCertificateDownloadRequested(webinar.slug, webinar.title);
-        return handleDownload(
+        handleDownload(
           userFullName,
           webinar.title,
           t('profile.certificateList.certificate.title'),
