@@ -178,7 +178,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
               strong: (chunks) => <strong>{chunks}</strong>,
               br: () => <br></br>,
               mail: (chunks) => <a href={`mailto:${chunks}`}>{chunks}</a>,
-              ul: (chunks) => <ul>{chunks}</ul>,
+              ul: (chunks) => <ul style={{ paddingLeft: '24px' }}>{chunks}</ul>,
               li: (chunks) => <li>{chunks}</li>,
             })}
           </Typography>
