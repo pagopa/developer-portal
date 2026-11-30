@@ -1,5 +1,12 @@
 # nextjs-website
 
+## 17.6.7
+
+### Patch Changes
+
+- 2d18170: Update certificate list disclaimer
+- 9f85866: Track webinar certificate download
+
 ## 17.6.6
 
 ### Patch Changes
