@@ -1,5 +1,12 @@
 # nextjs-website
 
+## 17.6.6
+
+### Patch Changes
+
+- 869654f: Read the guide feedback survey URL from Strapi.
+- 869654f: Add a persistent, responsive feedback button to all product guide pages.
+
 ## 17.6.5
 
 ### Patch Changes
