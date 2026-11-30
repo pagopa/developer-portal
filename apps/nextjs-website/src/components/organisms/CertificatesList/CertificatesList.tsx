@@ -11,6 +11,7 @@ import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
 import { notFound } from 'next/navigation';
+import { trackCertificateDownloadRequested } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
   webinars: readonly Webinar[];
@@ -106,8 +107,9 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       useSrc: false,
       ctaLabel: t('profile.certificateList.cta'),
       endIcon: <DownloadIcon />,
-      onClick: () =>
-        handleDownload(
+      onClick: () => {
+        trackCertificateDownloadRequested(webinar.slug, webinar.title);
+        return handleDownload(
           userFullName,
           webinar.title,
           t('profile.certificateList.certificate.title'),
@@ -116,7 +118,8 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
           t('profile.certificateList.certificate.attended'),
           formattedCertificateDate,
           t('profile.certificateList.certificate.createdAt')
-        ),
+        );
+      },
       image: (
         <Box
           borderRadius={'16px'}
