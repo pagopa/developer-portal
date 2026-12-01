@@ -170,7 +170,11 @@
         "questions": "Domande"
       },
       "hiddenByMe": "Hai nascosto questa domanda",
-      "highlightedBy": "Scelta da"
+      "highlightedBy": "Scelta da",
+      "show": "Visualizza questa domanda",
+      "hide": "Nascondi questa domanda",
+      "like": "Mi piace",
+      "removeLike": "Togli \"Mi piace\""
     },
     "questionsForm": {
       "title": "Scrivi qui domande e commenti per la discussione finale (al massimo {maxLength} caratteri)",
