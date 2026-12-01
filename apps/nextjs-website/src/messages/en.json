@@ -170,7 +170,11 @@
         "questions": "Questions"
       },
       "hiddenByMe": "You hid this question",
-      "highlightedBy": "Selected by"
+      "highlightedBy": "Selected by",
+      "show": "Show this question",
+      "hide": "Hide this question",
+      "like": "Like",
+      "removeLike": "Remove \"Like\""
     },
     "questionsForm": {
       "title": "Write questions and comments for the final discussion here (max {maxLength} characters)",
