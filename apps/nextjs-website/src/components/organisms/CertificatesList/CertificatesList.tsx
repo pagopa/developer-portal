@@ -11,6 +11,7 @@ import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
 import { notFound } from 'next/navigation';
+import { trackCertificateDownloadRequested } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
   webinars: readonly Webinar[];
@@ -106,7 +107,8 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       useSrc: false,
       ctaLabel: t('profile.certificateList.cta'),
       endIcon: <DownloadIcon />,
-      onClick: () =>
+      onClick: () => {
+        trackCertificateDownloadRequested(webinar.slug, webinar.title);
         handleDownload(
           userFullName,
           webinar.title,
@@ -116,7 +118,8 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
           t('profile.certificateList.certificate.attended'),
           formattedCertificateDate,
           t('profile.certificateList.certificate.createdAt')
-        ),
+        );
+      },
       image: (
         <Box
           borderRadius={'16px'}
@@ -167,6 +170,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
           }
         >
           <Typography
+            component='div'
             color={palette.text.primary}
             fontWeight={400}
             fontSize={'14px'}
@@ -177,6 +181,8 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
               strong: (chunks) => <strong>{chunks}</strong>,
               br: () => <br></br>,
               mail: (chunks) => <a href={`mailto:${chunks}`}>{chunks}</a>,
+              ul: (chunks) => <ul style={{ paddingLeft: '24px' }}>{chunks}</ul>,
+              li: (chunks) => <li>{chunks}</li>,
             })}
           </Typography>
         </GenericAlertBanner>
