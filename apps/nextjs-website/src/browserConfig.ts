@@ -9,10 +9,6 @@ export const browserSettings = (env: typeof publicEnv) => {
     env.NEXT_PUBLIC_COOKIE_DOMAIN_SCRIPT;
   const useNewCookie = env.NEXT_PUBLIC_USE_NEW_COOKIE === 'true';
   const cookieScriptUrl = env.NEXT_PUBLIC_COOKIE_SCRIPT_URL;
-  const cookieCategory = env.NEXT_PUBLIC_COOKIE_CATEGORY;
-  const matomoScriptSrc =
-    env.NEXT_PUBLIC_MATOMO_SCRIPT_SRC ||
-    'https://cdn.matomo.cloud/pagopa.matomo.cloud/container_cT0RWuHZ.js';
   const amazonIvsVersion = env.NEXT_PUBLIC_AMAZON_IVS_VERSION || '1.45.0';
   const isProduction = env.NEXT_PUBLIC_ENVIRONMENT === 'prod';
   const isChatbotActive = env.NEXT_PUBLIC_CHATBOT_ACTIVE === 'true';
@@ -143,6 +139,8 @@ export const browserSettings = (env: typeof publicEnv) => {
   const loggedInCookieName = 'isLoggedIn';
   const docsAssetsPath = '/gitbook/docs';
   const qualtricsFeatureFlag = process.env.NEXT_PUBLIC_FF_QUALTRICS;
+  const hideGuideFeedbackLink =
+    process.env.NEXT_PUBLIC_FF_HIDE_GUIDE_FEEDBACK_LINK === 'true';
   const mixpanelToken = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
   const mixpanelApiHost = process.env.NEXT_PUBLIC_MIXPANEL_API_HOST;
   return {
@@ -150,8 +148,6 @@ export const browserSettings = (env: typeof publicEnv) => {
     cookieDomainScript,
     useNewCookie,
     cookieScriptUrl,
-    cookieCategory,
-    matomoScriptSrc,
     amazonIvsVersion,
     isProduction,
     isChatbotActive,
@@ -191,6 +187,7 @@ export const browserSettings = (env: typeof publicEnv) => {
     mixpanelToken,
     mixpanelApiHost,
     isWebinarsEnabled,
+    hideGuideFeedbackLink,
   };
 };
 

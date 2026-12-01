@@ -44,8 +44,12 @@ resource "aws_ssm_parameter" "strapi_api_token" {
 
 
 module "opennext" {
-  source  = "pagopa-dx/aws-open-next/aws"
-  version = "~> 2.1"
+  source = "git::https://github.com/pagopa/dx.git//infra/modules/aws_open_next?ref=f1769290dfb4d8d3b329f2d767d1ac7616140d71"
+
+  providers = {
+    aws           = aws
+    aws.us-east-1 = aws.us-east-1
+  }
 
   custom_domain = {
     domain_name         = var.dns_domain_name
@@ -60,7 +64,6 @@ module "opennext" {
     environment_variables = {
       NEXT_PUBLIC_COOKIE_DOMAIN_SCRIPT                  = aws_ssm_parameter.cookie_domain_script.value
       ENVIRONMENT                                       = var.environment
-      FETCH_FROM_STRAPI                                 = "true"
       NEXT_PUBLIC_CHATBOT_ACTIVE                        = var.create_chatbot ? "true" : "false"
       NEXT_PUBLIC_CHATBOT_HOST                          = var.create_chatbot ? "https://api.chatbot.${var.dns_domain_name}" : ""
       NEXT_PUBLIC_CHAT_MAX_HISTORY_MESSAGES             = "5"
@@ -100,6 +103,8 @@ module "opennext" {
   }
 
   alarms_actions = [var.alerting_topic_arn]
+
+  enable_waf = var.enable_regional_waf
 
   vpc = var.vpc
 

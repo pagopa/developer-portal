@@ -1,8 +1,11 @@
-# Matomo SQL to Mixpanel converter
+# Matomo to Mixpanel converter
 
-DEV-4553 converts an uncompressed Matomo MySQL dump to NDJSON for the Mixpanel
-[Import API](https://docs.mixpanel.com/reference/import-events). It accepts only
-SQL dumps; JSON exports are intentionally not supported.
+The converter reads uncompressed Matomo MySQL dumps or Matomo visit/action JSON
+and writes NDJSON for the Mixpanel [Import API](https://docs.mixpanel.com/reference/import-events).
+SQL and JSON inputs export **all supported events from Matomo site 8
+(`developer.pagopa.it`) by default**. No site or event-selection parameter is
+needed. The command-line readers accept only site 8; `--site-id 8` and
+`--all-events` remain compatibility options for older commands.
 
 Python >=3.12,<3.14 on Linux/WSL and the system `Europe/Rome` timezone database are required.
 No third-party Python packages or platform credentials are needed.
@@ -10,14 +13,16 @@ No third-party Python packages or platform credentials are needed.
 From the repository root:
 
 ```bash
-python3 scripts/matomo-to-mixpanel/main.py
 python3 scripts/matomo-to-mixpanel/main.py /path/to/matomo.sql
+python3 scripts/matomo-to-mixpanel/main.py scripts/matomo-to-mixpanel/input/10
 python3 -m unittest discover -s scripts/matomo-to-mixpanel -p 'test_*.py' -v
 ```
 
 Place one or more uncompressed `.sql` files in `scripts/matomo-to-mixpanel/input/`
 and run `main.py`. It discovers SQL dumps recursively and writes a new timestamped
-directory in `output/`. Both directories ignore data in Git.
+directory in `output/`. Both directories ignore data in Git. Mixed directories
+prefer SQL and do not process JSON alongside it. Pass a JSON month directory
+explicitly, such as `input/10`, when converting the daily JSON files.
 
 ## SQL input through main.py
 
@@ -28,7 +33,7 @@ required.
 
 For the simplest workflow, place the uncompressed `.sql` file in `input/`
 and run `python3 scripts/matomo-to-mixpanel/main.py` without parameters.
-It processes all sites and dates, reports site IDs with visit counts and the
+It processes site 8 across all dates, reports visit counts and the
 observed date range, and writes one output directory per SQL file under
 `output/sql-.../files/`. The run's `summary.json` lists each input, exit code
 and report path. Individual `report.json` files hold conversion totals.
@@ -43,10 +48,11 @@ The source files are split by responsibility:
 
 - `main.py`: command-line entry point and shared event mapping/validation.
 - `from_sql.py`: SQL parsing, table joins, page durations and readable summaries.
+- `from_json.py`: restored visit/action JSON reading, event selection and bounded output parts.
 - `sql_pipeline.py`: conversion phases, numbered output parts and recovery checkpoints.
 - `sql_storage.py`: compact SQLite storage, bounded lookup caching and disk-space checks.
 
-Run only `main.py`; keep all four source files together when copying the tool to
+Run `main.py`; keep the converter source files together when copying the tool to
 a Linux server. No application build, npm package release or cloud deployment is
 required. The `test_*.py` files contain synthetic validation data and are not needed
 to run the converter.
@@ -55,12 +61,12 @@ Alternatively, restrict a test to one day and site:
 
 ```bash
 python3 scripts/matomo-to-mixpanel/main.py /path/to/matomo.sql \
-  --site-id 8 \
+  \
   --from-date 2026-06-07 \
   --to-date 2026-06-07
 ```
 
-An explicit SQL path also works without any filters. Nonpositive site IDs and
+An explicit SQL path also selects site 8 automatically. Other site IDs and
 reversed date ranges are rejected before creating output.
 
 When supplied, dates are inclusive and select visits by their first action's **Europe/Rome
@@ -88,7 +94,7 @@ Estimates vary with disk speed and record complexity; they are not deadlines.
 
 The SQL reader stages only columns used by the existing mapping, validation,
 identifiers and joins, using native SQLite values instead of full JSON rows.
-All sites and dates remain included by default, including page-performance
+All dates for site 8 remain included by default, including page-performance
 components and consumed media segments. Insert buffers are limited to 5,000 rows
 or approximately 8 MiB, the database cache to 64 MiB, and lookup caching to
 2,048 small records or approximately 8 MiB. Each complete source INSERT is a
@@ -231,6 +237,126 @@ events converted, 3,654 actions rejected, and 1,146,067 unplayed media rows skip
 Completion of the local conversion does not validate ingestion of the full
 history; review the run's summaries and rejection reasons before import.
 
+## Visit/action JSON through main.py
+
+The reader accepts a single JSON file or a directory of daily visit arrays with
+`actionDetails`. It retains all supported event types from site 8 automatically:
+pageviews, downloads, outbound links, custom events, crashes, media interactions
+and site searches. Other sites are excluded. The existing event mapping and IDs
+are preserved. Aggregate reports and API error objects are rejected; Windows
+`:Zone.Identifier` sidecars are ignored.
+
+To export complete October data:
+
+```bash
+python3 scripts/matomo-to-mixpanel/main.py scripts/matomo-to-mixpanel/input/10
+```
+
+To count without writing event files:
+
+```bash
+python3 scripts/matomo-to-mixpanel/main.py scripts/matomo-to-mixpanel/input/10 \
+  --count-only --output-dir scripts/matomo-to-mixpanel/output/october-site8-count
+```
+
+No `--site-id` or `--all-events` flag is needed. The direct `from_json.py` entry
+point has the same defaults. Compatibility options cannot select another site.
+SQL already exports all supported event types. The command-line behavior is
+specific to the `matomo-to-mixpanel` branch; the separate `pageviews-only` branch
+selects pageviews by default.
+
+Optional `--from-date` and `--to-date` select inclusive **actual event dates** in
+Europe/Rome, including DST transitions. A visit starting before the period can
+still contribute events inside it. SQL dates instead select visits by their first
+action, as documented above. SQL-only flags (`--resume`, `--table-prefix`,
+`--include-unplayed-media`) are rejected for JSON input.
+
+The reader processes one JSON file at a time (64 MiB maximum), verifies source
+fingerprints, detects duplicate/conflicting IDs across files and packs events
+into parts of at most 2,000 events and 8 MiB by default. `--part-events` and
+`--part-mib` adjust the limits. The duplicate index grows with the selected count.
+Disk-space checks and an output lock also apply.
+
+Each run writes `report.json`, `summary.txt` and redacted `issues.ndjson`.
+Export runs publish event files and `manifest.json` only after all inputs finish;
+count-only runs write no payload or manifest. Invalid visits or rejected actions
+produce `completed_with_errors` and exit code 1; accepted events remain available
+in the manifest. Fatal errors leave no manifest. JSON runs require a new output
+directory and do not support resume. Reports include counts by event type,
+filtered dates, duplicates, errors and first/last retained timestamps.
+
+The supplied complete October data produces 68,707 accepted events in 35 parts,
+73,334,279 bytes: 62,553 pageviews, 4,014 outbound links, 1,204 downloads, 510 custom
+events, 418 crashes and 8 media interactions. Another 46 crash actions fail the
+existing timestamp/visit-bound validation and remain rejected. Nothing is
+uploaded during conversion; historical ingestion remains a separate decision.
+
+## Developer Portal scope and historical counts
+
+The SQL `site` table has ten configured sites; nine have visits in the converted
+history. The provided daily JSON exports contain only site 8, `developer.pagopa.it`.
+The Developer Portal counts from the completed SQL export are:
+
+| Site-8 SQL scope | Accepted pageviews |
+| --- | --- |
+| Entire SQL history, ending 2026-10-07 | 1,250,834 |
+| Inclusive event dates from 2024-11-04 (reference date 2026-11-04) | 1,220,644 |
+| September 2026 | 56,727 |
+| Partial October, through 2026-10-07 | 14,259 |
+
+Replacing the partial SQL October with the complete site-8 October JSON gives
+1,299,128 historical pageviews before applying a date cutoff, or 1,268,938 from
+2024-11-04. The prepared export below applies this replacement. Do not add the
+entire JSON October to the entire SQL history: October 1-7 overlaps.
+
+For comparison, including all supported event types with the same October
+replacement gives:
+
+| Site-8 scope through 2026-10-31 | All accepted event types | Pageviews only |
+| --- | --- | --- |
+| Entire history | 1,651,240 | 1,299,128 |
+| Inclusive event dates from 2024-11-04 | 1,616,259 | 1,268,938 |
+
+The all-event totals exclude SQL source rejections and media skipped by the
+original conversion, plus the 46 rejected crash actions in the complete October
+JSON. The prepared export below contains the entire-history selection.
+
+The date cutoff is explicit and must be refreshed for the actual import date.
+The command-line SQL/JSON readers are fixed to site 8. Their reusable internal
+mapping/storage functions retain explicit selection support for tests and other callers.
+
+September's JSON has three more pageviews than the accepted SQL export. Those
+three action IDs occur in the original SQL rejection log as `Unsupported SQL
+action type`; the API JSON identifies them as pageviews and the shared JSON
+mapping validates them. August's accepted pageview totals match exactly. The
+prepared history retains SQL data through September and replaces October only.
+
+## Prepared Developer Portal history
+
+The combined local export is `output/site8-history-through-2026-10/`. It contains
+all available accepted event types for site 8, from 2024-09-17 through 2026-10-31:
+1,651,240 events, including 1,299,128 pageviews, in 826 compact parts totaling
+2,021,655,657 uncompressed bytes. The original event payloads and stable IDs are
+preserved. Partial SQL October (15,672 events) was replaced by the complete
+October JSON (68,707 accepted events); no duplicate IDs remain.
+
+The two-year cutoff has **not** been applied to these files. The reference counts
+from 2024-11-04 remain 1,616,259 events and 1,268,938 pageviews. Refresh the cutoff
+for the eventual import date before preparing the selected import subset. The historical import remains paused; preparation makes no HTTP
+requests.
+
+The export's main `manifest.json` records part names, event counts, sizes and
+SHA-256 checksums for compatible importers. Local artifact validation has already
+checked every part; an importer is not required to generate SQL or JSON exports.
+
+`report.json` contains event-type/month totals, replacement counts and source
+manifest hashes; `summary.txt` provides a readable summary. `validation.json`
+records the full independent verification. `provenance/` retains earlier reports,
+source rejections, preparation/validation methods and prior upload-test state.
+Archived manifests describe superseded source parts and must not be uploaded or
+used to resume the new export. The original SQL dump and all daily JSON inputs
+remain in `input/`.
+
 ## Uploading a completed export to Mixpanel
 
 `upload.py` sends the parts listed in one final `manifest.json`, in manifest
@@ -239,11 +365,10 @@ only the standard library. It does not rerun conversion or change the payloads,
 timestamps or stable event identifiers. Copy `upload.py` to the machine holding
 the export; the converter modules are not required to upload it.
 
-The supplied export contains 84,015,992 events in 42,584 files, approximately
-97.1 GB uncompressed. Only manifest-listed event parts are sent, never
-`issues.ndjson`, partial files or `staging.sqlite`. A completed conversion with
-reported rejections is accepted; review `report.json` to understand which source
-actions were excluded. Parts can contain events from multiple Matomo sites.
+Use the manifest from the completed site-8 export to import Developer Portal
+events. The uploader sends the manifest-listed event parts as they are, so the
+site selection comes from the converter. A completed conversion with reported
+rejections is accepted. Review `report.json` for excluded source actions.
 
 ### Host and credentials
 
@@ -282,11 +407,11 @@ export MIXPANEL_PROJECT_TOKEN
 ### Local validation, upload and resume
 
 Validate the first two parts without credentials, network requests or upload
-state writes. Use the nested manifest produced for a specific SQL dump:
+state writes. Use the manifest from the prepared Developer Portal history:
 
 ```bash
 python3 scripts/matomo-to-mixpanel/upload.py \
-  scripts/matomo-to-mixpanel/output/sql-YOUR-RUN/files/matomo.sql/manifest.json \
+  scripts/matomo-to-mixpanel/output/site8-history-through-2026-10/manifest.json \
   --dry-run --max-files 2
 ```
 

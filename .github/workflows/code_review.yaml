@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request' || github.event.pull_request.title != ${{ vars.CHANGESET_PR_TITLE }}
     permissions:
+      contents: read
       pull-requests: read
     outputs:
       nextjswebsite: ${{ steps.filter.outputs.nextjswebsite }}
@@ -34,6 +35,8 @@ jobs:
   compile:
     name: Compile project
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: changes
     if: ${{ needs.changes.outputs.nextjswebsite == 'true' }}
 
@@ -63,6 +66,8 @@ jobs:
   code_checks:
     name: Code checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [changes, compile]
 
     steps:
@@ -82,6 +87,8 @@ jobs:
   build_website:
     name: Build Website
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         # We want to make sure the env variables are set correctly

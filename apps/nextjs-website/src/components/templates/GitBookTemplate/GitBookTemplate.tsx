@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl';
 import { browserEnv } from '@/browserConfig';
 import GitBookContent from '@/components/organisms/GitBookContent/GitBookContent';
 import { useState, useEffect, useCallback } from 'react';
-import { useDynamicSeo } from '@/hooks/useDynamicSeo';
+import { useDynamicSeo, DynamicSeo } from '@/hooks/useDynamicSeo';
 import {
   gitBookPageToBreadcrumbs,
   pageToBreadcrumbs,
@@ -28,6 +28,7 @@ export type GitBookTemplateProps = {
   hasHeader?: boolean;
   hasInPageMenu?: boolean;
   hasProductHeader?: boolean;
+  showGuideFeedback?: boolean;
   initialBreadcrumbs: BreadcrumbSegment[];
   menu: string;
   menuDistanceFromTop?: number;
@@ -35,6 +36,7 @@ export type GitBookTemplateProps = {
   path: string;
   pathPrefix: string;
   versionName?: string;
+  productGuideSurveyUrl?: string;
 } & GitBookContentData;
 
 const GitBookTemplate = ({
@@ -51,8 +53,11 @@ const GitBookTemplate = ({
   hasHeader = true,
   hasInPageMenu = true,
   hasProductHeader = true,
+  showGuideFeedback = false,
+  productGuideSurveyUrl,
   versionName,
   guideTranslationDisclaimer,
+  product,
 }: GitBookTemplateProps) => {
   const t = useTranslations();
   const locale = useParams<{ locale: string }>().locale;
@@ -66,11 +71,7 @@ const GitBookTemplate = ({
   });
   const [breadcrumbs, setBreadcrumbs] =
     useState<BreadcrumbSegment[]>(initialBreadcrumbs);
-  const [seo, setSeo] = useState<{
-    metaTitle?: string;
-    metaDescription?: string;
-    canonical?: string;
-  } | null>(null);
+  const [seo, setSeo] = useState<DynamicSeo | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !window.location.hash) {
@@ -149,9 +150,10 @@ const GitBookTemplate = ({
       // SEO
       if (payload?.seo) {
         setSeo({
-          metaTitle: payload?.seo.metaTitle,
-          metaDescription: payload?.seo.metaDescription || '',
-          canonical: payload?.page?.path,
+          metaTitle: payload.seo.metaTitle,
+          metaDescription: payload.seo.metaDescription || '',
+          canonical: payload.dynamicSeo?.canonical || payload.page.path,
+          languages: payload.dynamicSeo?.languages || {},
         });
       } else {
         const guideTitleBits = compact([
@@ -173,7 +175,8 @@ const GitBookTemplate = ({
         setSeo({
           metaTitle: fallbackTitleParts.join(' | '),
           metaDescription: '',
-          canonical: payload?.page?.path || undefined,
+          canonical: payload.dynamicSeo?.canonical || payload.page.path,
+          languages: payload.dynamicSeo?.languages || {},
         });
       }
       if (typeof window !== 'undefined' && payload?.page?.path) {
@@ -198,21 +201,22 @@ const GitBookTemplate = ({
           maxWidth: '1900px',
         }}
       >
-        {menu && (
-          <GuideMenu
-            key='menu'
-            hasHeader={hasHeader}
-            menu={menu}
-            assetsPrefix={bodyConfig.assetsPrefix}
-            linkPrefix={pathPrefix}
-            name={menuName}
-            versionName={versionName}
-            versions={versions && [...versions]}
-            distanceFromTop={menuDistanceFromTop}
-            onGuideNavigate={updateContent}
-            hasProductHeader={hasProductHeader}
-          />
-        )}
+        <GuideMenu
+          key='menu'
+          hasHeader={hasHeader}
+          menu={menu}
+          assetsPrefix={bodyConfig.assetsPrefix}
+          linkPrefix={pathPrefix}
+          name={menuName}
+          productName={product?.name}
+          versionName={versionName}
+          versions={versions && [...versions]}
+          distanceFromTop={menuDistanceFromTop}
+          onGuideNavigate={updateContent}
+          hasProductHeader={hasProductHeader}
+          showGuideFeedback={showGuideFeedback}
+          productGuideSurveyUrl={productGuideSurveyUrl}
+        />
         <Stack
           sx={{
             marginTop: responsiveContentMarginTop,
@@ -262,6 +266,7 @@ const GitBookTemplate = ({
                 inPageMenu={content.body}
                 title={t('productGuidePage.onThisPage')}
                 hasProductHeader={hasProductHeader}
+                showGuideFeedback={showGuideFeedback}
               />
             </Box>
           </Box>
