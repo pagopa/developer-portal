@@ -1,5 +1,11 @@
 # infrastructure
 
+## 14.14.0
+
+### Minor Changes
+
+- 7af3530: Restrict GitHub Actions token permissions to the minimum required by each workflow job.
+
 ## 14.13.0
 
 ### Minor Changes

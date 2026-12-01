@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.6.8
+
+### Patch Changes
+
+- bffeada: Fix webinar question buttons accessibility
+
 ## 17.6.7
 
 ### Patch Changes
