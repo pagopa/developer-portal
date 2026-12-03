@@ -7,7 +7,10 @@ resource "aws_api_gateway_rest_api" "webinar_metrics" {
 
   # External clients still invoke this API through the default execute-api
   # endpoint, so keep it enabled but reject TLS 1.0/1.1 connections.
-  security_policy = "TLS_1_2"
+  # AWS does not allow changing an existing API from the legacy TLS_1_0 policy
+  # to the legacy TLS_1_2 policy, so use the enhanced TLS 1.2 + 1.3 policy.
+  security_policy      = "SecurityPolicy_TLS13_1_2_2021_06"
+  endpoint_access_mode = "BASIC"
 
   endpoint_configuration {
     types = ["REGIONAL"]
