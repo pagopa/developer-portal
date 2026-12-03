@@ -23,6 +23,7 @@ module "langfuse_load_balancer" {
     web_https = {
       port            = 443
       protocol        = "HTTPS"
+      ssl_policy      = "ELBSecurityPolicy-FS-1-2-Res-2020-10"
       certificate_arn = module.langfuse_ssl_certificate.acm_certificate_arn
       forward = {
         target_group_key = "web-target-group"

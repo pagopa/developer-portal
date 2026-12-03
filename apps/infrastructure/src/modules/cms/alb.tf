@@ -24,6 +24,7 @@ module "cms_load_balancer" {
     front_end_https = {
       port            = 443
       protocol        = "HTTPS"
+      ssl_policy      = "ELBSecurityPolicy-FS-1-2-Res-2020-10"
       certificate_arn = module.cms_ssl_certificate.acm_certificate_arn
       forward = {
         target_group_key = "cms-target-group"
