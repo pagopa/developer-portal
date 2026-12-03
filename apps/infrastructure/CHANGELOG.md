@@ -1,5 +1,12 @@
 # infrastructure
 
+## 14.15.0
+
+### Minor Changes
+
+- 8a727a7: Restrict the docs.pagopa.it CloudFront distribution GitBook origin to HTTPS-only with TLSv1.2.
+- 5d6e235: Increase the webinar metrics Lambda CloudWatch log group retention from 14 to 30 days.
+
 ## 14.14.0
 
 ### Minor Changes
