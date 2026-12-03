@@ -11,13 +11,17 @@ import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
 import { notFound } from 'next/navigation';
-import { trackCertificateDownloadRequested } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
+import {
+  trackCertificateDownloadRequested,
+  trackCertificateGenerated,
+} from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
   webinars: readonly Webinar[];
 };
 
 const handleDownload = async (
+  webinarId: string,
   userName: string,
   webinarName: string,
   title: string,
@@ -44,6 +48,7 @@ const handleDownload = async (
       attended={attended}
     />
   ).toBlob();
+  trackCertificateGenerated(webinarId, webinarName);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   // eslint-disable-next-line functional/immutable-data
@@ -110,6 +115,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       onClick: () => {
         trackCertificateDownloadRequested(webinar.slug, webinar.title);
         handleDownload(
+          webinar.slug,
           userFullName,
           webinar.title,
           t('profile.certificateList.certificate.title'),
