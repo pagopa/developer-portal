@@ -5,6 +5,10 @@ resource "aws_api_gateway_rest_api" "webinar_metrics" {
   name        = "${var.project_name}-webinar-metrics-api"
   description = "REST API for webinar metrics"
 
+  # External clients still invoke this API through the default execute-api
+  # endpoint, so keep it enabled but reject TLS 1.0/1.1 connections.
+  security_policy = "TLS_1_2"
+
   endpoint_configuration {
     types = ["REGIONAL"]
   }
