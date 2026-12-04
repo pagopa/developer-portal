@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.6.9
+
+### Patch Changes
+
+- ddfd4a4: Track successful webinar certificate generation
+
 ## 17.6.8
 
 ### Patch Changes
