@@ -11,10 +11,7 @@ import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
 import { notFound } from 'next/navigation';
-import {
-  trackCertificateDownloadRequested,
-  trackCertificateGenerated,
-} from '@/components/atoms/Mixpanel/TrackCertificateDownload';
+import { trackCertificateEvent } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
   webinars: readonly Webinar[];
@@ -48,7 +45,7 @@ const handleDownload = async (
       attended={attended}
     />
   ).toBlob();
-  trackCertificateGenerated(webinarId, webinarName);
+  trackCertificateEvent('generated_certificate', webinarId, webinarName);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   // eslint-disable-next-line functional/immutable-data
@@ -113,7 +110,11 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       ctaLabel: t('profile.certificateList.cta'),
       endIcon: <DownloadIcon />,
       onClick: () => {
-        trackCertificateDownloadRequested(webinar.slug, webinar.title);
+        trackCertificateEvent(
+          'certificate_download_requested',
+          webinar.slug,
+          webinar.title
+        );
         handleDownload(
           webinar.slug,
           userFullName,
