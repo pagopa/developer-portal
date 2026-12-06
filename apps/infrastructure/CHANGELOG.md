@@ -1,5 +1,30 @@
 # infrastructure
 
+## 14.15.0
+
+### Minor Changes
+
+- 8a727a7: Restrict the docs.pagopa.it CloudFront distribution GitBook origin to HTTPS-only with TLSv1.2.
+- 5d6e235: Increase the webinar metrics Lambda CloudWatch log group retention from 14 to 30 days.
+
+## 14.14.0
+
+### Minor Changes
+
+- 7af3530: Restrict GitHub Actions token permissions to the minimum required by each workflow job.
+
+## 14.13.0
+
+### Minor Changes
+
+- 202193d: Add optional Regional WAF integration for the OpenNext website.
+
+## 14.12.0
+
+### Minor Changes
+
+- 464f8ce: Add count-only WAF monitoring for the production CMS and Langfuse public load balancers.
+
 ## 14.11.0
 
 ### Minor Changes
