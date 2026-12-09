@@ -111,7 +111,17 @@ const BlocksRendererClient = ({
         },
       }}
       modifiers={{
-        code: ({ children }) => <code>{children}</code>,
+        code: ({ children }) => (
+          <Typography
+            component='code'
+            sx={(theme) => ({
+              fontFamily: `${theme.typography.monospaced.fontFamily} !important`,
+              backgroundColor: `${theme.palette.background.default}`,
+            })}
+          >
+            {children}
+          </Typography>
+        ),
       }}
     />
   );
