@@ -226,6 +226,7 @@ module "chatbot" {
   github_repository             = var.github_repository
   ecs_monitoring                = var.chatbot_ecs_monitoring
   models                        = var.chatbot_models
+  enable_waf                    = var.enable_regional_waf
 
   hosted_zone_id = module.core.hosted_zone_id
 }
@@ -315,6 +316,7 @@ module "video_streaming" {
   cognito_user_pool_endpoint  = module.auth.cognito_user_pool.endpoint
   cognito_user_pool_client_id = module.auth.cognito_user_pool.client_id
 
+  enable_waf = var.enable_regional_waf
 }
 
 ################################################################################
