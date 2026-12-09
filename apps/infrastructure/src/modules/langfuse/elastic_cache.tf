@@ -21,7 +21,7 @@ resource "aws_elasticache_replication_group" "langfuse_cache" {
   parameter_group_name       = "default.valkey9"
   port                       = 6379
   transit_encryption_enabled = true
-  transit_encryption_mode    = "preferred"
+  transit_encryption_mode    = "required"
 
   log_delivery_configuration {
     destination      = aws_cloudwatch_log_group.langfuse_cache_slow_log.name
