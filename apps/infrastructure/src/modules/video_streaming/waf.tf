@@ -1,4 +1,5 @@
 module "video_waf" {
+  count  = var.enable_waf ? 1 : 0
   source = "../waf"
 
   providers = {
