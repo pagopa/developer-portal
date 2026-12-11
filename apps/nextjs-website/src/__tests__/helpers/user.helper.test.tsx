@@ -206,4 +206,41 @@ describe('Reload webinar certificates', () => {
 
     expect(result.current.webinarDataLoading).toBe(false);
   });
+
+  it('should not reload certificates while user data is loading', async () => {
+    const { result } = renderHook(() => useUser(), {
+      wrapper: UserProvider,
+    });
+
+    expect(result.current.loading).toBe(true);
+
+    await act(async () => {
+      await result.current.reloadWebinarCertificates();
+    });
+
+    await waitFor(() => expect(result.current.webinarDataLoading).toBe(false));
+
+    expect(mockGetCertificates).toHaveBeenCalledTimes(1);
+  });
+
+  it('should not reload certificates while webinar data is loading', async () => {
+    const { result } = renderHook(() => useUser(), {
+      wrapper: UserProvider,
+    });
+
+    await waitFor(() => expect(result.current.webinarDataLoading).toBe(false));
+
+    act(() => {
+      result.current.reloadWebinarCertificates();
+    });
+
+    expect(result.current.webinarDataLoading).toBe(true);
+
+    await act(async () => {
+      await result.current.reloadWebinarCertificates();
+    });
+
+    expect(mockGetCertificates).toHaveBeenCalledTimes(2);
+    expect(result.current.webinarDataLoading).toBe(false);
+  });
 });

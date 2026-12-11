@@ -67,20 +67,16 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
     webinarDataLoading,
     canUseWebinarFeatures,
     reloadWebinarCertificates,
-    user,
     loading,
   } = useUser();
 
-  const username = user?.username;
-
   useEffect(() => {
-    if (!username || loading || webinarDataLoading || !canUseWebinarFeatures) {
-      return;
+    if (canUseWebinarFeatures) {
+      reloadWebinarCertificates();
     }
 
-    reloadWebinarCertificates();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [username, loading, canUseWebinarFeatures, reloadWebinarCertificates]);
+  }, [canUseWebinarFeatures]);
 
   if (loading) {
     return <Spinner />;
