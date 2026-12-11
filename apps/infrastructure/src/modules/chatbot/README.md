@@ -177,6 +177,7 @@
 | <a name="input_dns_domain_name"></a> [dns\_domain\_name](#input\_dns\_domain\_name) | DNS domain for the Developer Portal product | `string` | n/a | yes |
 | <a name="input_ecs_monitoring"></a> [ecs\_monitoring](#input\_ecs\_monitoring) | Langfuse configuration for the AI chatbot | <pre>object({<br/>    cpu                      = number<br/>    memory                   = number<br/>    image_uri                = string<br/>    port                     = number<br/>    desired_count            = optional(number, 1)<br/>    autoscaling_max_capacity = optional(number, 1)<br/>    autoscaling_min_capacity = optional(number, 1)<br/><br/><br/>  })</pre> | n/a | yes |
 | <a name="input_ecs_redis"></a> [ecs\_redis](#input\_ecs\_redis) | Redis configuration for the AI chatbot | <pre>object({<br/>    cpu       = number<br/>    memory    = number<br/>    image_uri = string<br/>    port      = number<br/>  })</pre> | n/a | yes |
+| <a name="input_enable_waf"></a> [enable\_waf](#input\_enable\_waf) | Create the WAF web ACL and associate it with the chatbot API Gateway stage | `bool` | `false` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_github_repository"></a> [github\_repository](#input\_github\_repository) | The repository where the IaC workflows will run | `string` | n/a | yes |
 | <a name="input_hosted_zone_id"></a> [hosted\_zone\_id](#input\_hosted\_zone\_id) | The Route53 hosted zone ID for custom domain | `string` | n/a | yes |

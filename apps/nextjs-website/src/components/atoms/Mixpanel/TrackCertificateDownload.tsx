@@ -1,12 +1,13 @@
 import mixpanel from 'mixpanel-browser';
 
-export const trackCertificateDownloadRequested = (
+export const trackCertificateEvent = (
+  eventName: string,
   webinarId: string,
   webinarName: string
 ) => {
   // eslint-disable-next-line functional/no-try-statements
   try {
-    mixpanel.track('certificate_download_requested', {
+    mixpanel.track(eventName, {
       webinar_id: webinarId,
       webinar_name: webinarName,
     });

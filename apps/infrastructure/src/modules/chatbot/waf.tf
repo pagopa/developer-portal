@@ -1,4 +1,6 @@
 resource "aws_wafv2_web_acl" "chatbot" {
+  count = var.enable_waf ? 1 : 0
+
   name        = "${local.prefix}-waf"
   description = "Web ACL Rule for Chatbot in ${var.environment}"
   scope       = "REGIONAL"
@@ -28,7 +30,7 @@ resource "aws_wafv2_web_acl" "chatbot" {
     priority = 0
 
     action {
-      count {} # To test with use `count {}` instead of `block {}`
+      block {}
     }
 
     statement {
@@ -68,7 +70,7 @@ resource "aws_wafv2_web_acl" "chatbot" {
     priority = 1
 
     action {
-      count {} # To test with use `count {}` instead of `block {}`
+      block {}
     }
 
     statement {
@@ -92,7 +94,7 @@ resource "aws_wafv2_web_acl" "chatbot" {
     priority = 2
 
     override_action {
-      count {} # To test with use `count {}` instead of `block {}`
+      none {}
     }
 
     statement {
@@ -110,12 +112,13 @@ resource "aws_wafv2_web_acl" "chatbot" {
 }
 
 resource "aws_wafv2_web_acl_association" "chatbot" {
+  count = var.enable_waf ? 1 : 0
+
   resource_arn = "${aws_api_gateway_rest_api.api.arn}/stages/${aws_api_gateway_stage.api_stage.stage_name}"
-  web_acl_arn  = aws_wafv2_web_acl.chatbot.arn
+  web_acl_arn  = aws_wafv2_web_acl.chatbot[0].arn
 
 
   depends_on = [
-    aws_api_gateway_deployment.stage,
-    aws_wafv2_web_acl.chatbot
+    aws_api_gateway_deployment.stage
   ]
 }
