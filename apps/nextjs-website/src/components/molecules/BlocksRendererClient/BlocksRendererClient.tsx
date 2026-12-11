@@ -116,6 +116,9 @@ const BlocksRendererClient = ({
             component='code'
             sx={(theme) => ({
               fontFamily: `${theme.typography.monospaced.fontFamily} !important`,
+              fontSize: '14px',
+              paddingX: '4px',
+              borderRadius: '2px',
               backgroundColor: `${theme.palette.background.default}`,
             })}
           >
