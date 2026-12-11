@@ -1,5 +1,19 @@
 # infrastructure
 
+## 14.16.1
+
+### Patch Changes
+
+- e873e6b: Increase Langfuse ClickHouse ECS task and container memory from 4 GB to 8 GB to fix out-of-memory kills (exit code 137)
+
+## 14.16.0
+
+### Minor Changes
+
+- 946e821: Enable blocking mode for all WAF rules in production and remove the WAFs from dev and uat
+- 6048d83: Disable the default execute-api endpoint on the chatbot and dos68k REST APIs, enforce TLS 1.2 on the webinar metrics REST API default endpoint (still used by external clients), and codify the TLS 1.2 policy on the chatbot custom domain.
+- 5201aa9: Update the infrastructure configuration for the `NEXT_PUBLIC_FF_QUALTRICS` feature flag.
+
 ## 14.15.0
 
 ### Minor Changes
