@@ -6,7 +6,7 @@ import CardsGrid from '@/components/molecules/CardsGrid/CardsGrid';
 import DownloadIcon from '@mui/icons-material/Download';
 import GenericAlertBanner from '@/components/molecules/GenericAlertBanner/GenericAlertBanner';
 import InfoIcon from '@mui/icons-material/Info';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
@@ -69,30 +69,16 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
     loading,
   } = useUser();
 
-  const refreshedUser = useRef<string | null>(null);
   const username = user?.username;
 
   useEffect(() => {
-    if (
-      !username ||
-      loading ||
-      webinarDataLoading ||
-      !canUseWebinarFeatures ||
-      refreshedUser.current === username
-    ) {
+    if (!username || loading || webinarDataLoading || !canUseWebinarFeatures) {
       return;
     }
 
-    // eslint-disable-next-line functional/immutable-data
-    refreshedUser.current = username;
     reloadWebinarCertificates();
-  }, [
-    username,
-    loading,
-    webinarDataLoading,
-    canUseWebinarFeatures,
-    reloadWebinarCertificates,
-  ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [username, loading, canUseWebinarFeatures, reloadWebinarCertificates]);
 
   if (loading) {
     return <Spinner />;
