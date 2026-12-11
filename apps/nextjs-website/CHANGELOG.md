@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.6.10
+
+### Patch Changes
+
+- c9173b5: Fix inline code styling in webinar answers
+
 ## 17.6.9
 
 ### Patch Changes
