@@ -1,6 +1,6 @@
 {
   "name": "nextjs-website",
-  "version": "17.6.9",
+  "version": "17.6.10",
   "private": true,
   "scripts": {
     "build": "next build --debug",
