@@ -31,11 +31,15 @@ resource "aws_wafv2_web_acl" "public_endpoints" {
         vendor_name = "AWS"
 
         # This shared ACL also protects endpoints beyond the CMS ALB.
-        rule_action_override {
-          name = "SizeRestrictions_BODY"
+        dynamic "rule_action_override" {
+          for_each = var.scope == "REGIONAL" ? [true] : []
 
-          action_to_use {
-            count {}
+          content {
+            name = "SizeRestrictions_BODY"
+
+            action_to_use {
+              count {}
+            }
           }
         }
       }
