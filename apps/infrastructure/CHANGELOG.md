@@ -1,5 +1,11 @@
 # infrastructure
 
+## 14.16.1
+
+### Patch Changes
+
+- e873e6b: Increase Langfuse ClickHouse ECS task and container memory from 4 GB to 8 GB to fix out-of-memory kills (exit code 137)
+
 ## 14.16.0
 
 ### Minor Changes
