@@ -51,9 +51,10 @@ const WebinarPlayerSection = ({
   );
   const isQuestionFormAvailable = useMemo(
     () =>
-      [WebinarState.live, WebinarState.comingSoon].includes(webinarState) ||
-      isLiveStreamAvailable,
-    [webinarState, isLiveStreamAvailable]
+      !webinar.disableQuestions &&
+      ([WebinarState.live, WebinarState.comingSoon].includes(webinarState) ||
+        isLiveStreamAvailable),
+    [webinar.disableQuestions, webinarState, isLiveStreamAvailable]
   );
 
   if (!isPlayerVisible) {
@@ -109,7 +110,10 @@ const WebinarPlayerSection = ({
             <Box
               sx={{
                 width: {
-                  md: isQuestionFormExpanded ? '80%' : '100%',
+                  md:
+                    isQuestionFormAvailable && isQuestionFormExpanded
+                      ? '80%'
+                      : '100%',
                 },
               }}
             >

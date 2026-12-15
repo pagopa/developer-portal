@@ -52,6 +52,7 @@ export type Webinar = {
   };
   readonly subscribeCtaLabel?: string;
   readonly isVisibleInList: boolean;
+  readonly disableQuestions?: boolean;
   readonly imagePath: string;
   readonly questionsAndAnswers?: readonly QuestionsAndAnswer[];
   readonly seo?: SEO;
