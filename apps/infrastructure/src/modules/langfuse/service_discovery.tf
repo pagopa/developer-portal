@@ -16,16 +16,11 @@ resource "aws_service_discovery_service" "clickhouse" {
     }
   }
 
-  /*
-  health_check_config {
-    failure_threshold = 1
-  }
-  */
+  health_check_custom_config {}
 
-  #Deprecated in favor of health_check_config
-
-  health_check_custom_config {
-    failure_threshold = 1
+  lifecycle {
+    # AWS fixes this value at 1; removing it from state would replace the service.
+    ignore_changes = [health_check_custom_config[0].failure_threshold]
   }
 }
 
@@ -41,18 +36,10 @@ resource "aws_service_discovery_service" "langfuse-web" {
     }
   }
 
-  /*
-  Only for public DNS namespaces
-  health_check_config {
-    failure_threshold = 1
+  health_check_custom_config {}
+
+  lifecycle {
+    # AWS fixes this value at 1; removing it from state would replace the service.
+    ignore_changes = [health_check_custom_config[0].failure_threshold]
   }
-  */
-
-
-  #Deprecated in favor of health_check_config
-
-  health_check_custom_config {
-    failure_threshold = 1
-  }
-
 }
