@@ -240,6 +240,10 @@ resource "aws_ecs_task_definition" "langfuse_worker" {
           value = "6379"
         },
         {
+          name  = "REDIS_TLS_ENABLED"
+          value = "true"
+        },
+        {
           name  = "REDIS_AUTH"
           value = aws_elasticache_replication_group.langfuse_cache.auth_token
         },
@@ -377,6 +381,10 @@ resource "aws_ecs_task_definition" "langfuse_web" {
         {
           name  = "REDIS_PORT"
           value = "6379"
+        },
+        {
+          name  = "REDIS_TLS_ENABLED"
+          value = "true"
         },
 
         {
