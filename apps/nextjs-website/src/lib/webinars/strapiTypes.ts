@@ -42,7 +42,7 @@ export type StrapiWebinar = {
   readonly slug: string;
   readonly publishedAt: string;
   readonly isVisibleInList: boolean;
-  readonly disableQuestions?: boolean | null;
+  readonly disableQuestions?: boolean;
   readonly coverImage: StrapiMedia;
   readonly bodyContent?: BlocksContent;
   readonly playerSrc?: string;
