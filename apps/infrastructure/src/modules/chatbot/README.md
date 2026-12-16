@@ -177,6 +177,7 @@
 | <a name="input_dns_domain_name"></a> [dns\_domain\_name](#input\_dns\_domain\_name) | DNS domain for the Developer Portal product | `string` | n/a | yes |
 | <a name="input_ecs_monitoring"></a> [ecs\_monitoring](#input\_ecs\_monitoring) | Langfuse configuration for the AI chatbot | <pre>object({<br/>    cpu                      = number<br/>    memory                   = number<br/>    image_uri                = string<br/>    port                     = number<br/>    desired_count            = optional(number, 1)<br/>    autoscaling_max_capacity = optional(number, 1)<br/>    autoscaling_min_capacity = optional(number, 1)<br/><br/><br/>  })</pre> | n/a | yes |
 | <a name="input_ecs_redis"></a> [ecs\_redis](#input\_ecs\_redis) | Redis configuration for the AI chatbot | <pre>object({<br/>    cpu       = number<br/>    memory    = number<br/>    image_uri = string<br/>    port      = number<br/>  })</pre> | n/a | yes |
+| <a name="input_enable_waf"></a> [enable\_waf](#input\_enable\_waf) | Create the WAF web ACL and associate it with the chatbot API Gateway stage | `bool` | `false` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_github_repository"></a> [github\_repository](#input\_github\_repository) | The repository where the IaC workflows will run | `string` | n/a | yes |
 | <a name="input_hosted_zone_id"></a> [hosted\_zone\_id](#input\_hosted\_zone\_id) | The Route53 hosted zone ID for custom domain | `string` | n/a | yes |
@@ -203,6 +204,7 @@
 | <a name="output_lambda_function_name"></a> [lambda\_function\_name](#output\_lambda\_function\_name) | The name of the Lambda Function |
 | <a name="output_lambda_role_arn"></a> [lambda\_role\_arn](#output\_lambda\_role\_arn) | The ARN of the IAM role created for the Lambda Function |
 | <a name="output_lambda_role_name"></a> [lambda\_role\_name](#output\_lambda\_role\_name) | The name of the IAM role created for the Lambda Function |
+| <a name="output_langfuse_load_balancer_arn"></a> [langfuse\_load\_balancer\_arn](#output\_langfuse\_load\_balancer\_arn) | ARN of the Langfuse application load balancer |
 | <a name="output_redis_nlb_dns_name"></a> [redis\_nlb\_dns\_name](#output\_redis\_nlb\_dns\_name) | DNS name of the internal NLB fronting the Redis ECS service |
 | <a name="output_security_groups"></a> [security\_groups](#output\_security\_groups) | n/a |
 <!-- END_TF_DOCS -->

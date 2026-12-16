@@ -8,7 +8,10 @@ import {
 import Heading from '@/components/organisms/GuideInPageMenu/components/Heading';
 import { Box, Typography, useTheme } from '@mui/material';
 import { useFragment } from '@/components/organisms/FragmentProvider/FragmentProvider';
-import { PRODUCT_HEADER_HEIGHT, SITE_HEADER_HEIGHT } from '@/config';
+import { browserEnv } from '@/browserConfig';
+
+const { headingLevelsToShowInMenu, PRODUCT_HEADER_HEIGHT, SITE_HEADER_HEIGHT } =
+  browserEnv.config;
 
 type GuideInPageMenuProps = {
   assetsPrefix: string;
@@ -16,6 +19,7 @@ type GuideInPageMenuProps = {
   inPageMenu: string;
   title: string;
   hasProductHeader?: boolean;
+  showGuideFeedback?: boolean;
 };
 
 const components: RenderingComponents<ReactNode> = {
@@ -28,12 +32,17 @@ const GuideInPageMenu = ({
   pagePath,
   title,
   hasProductHeader = true,
+  showGuideFeedback = false,
 }: GuideInPageMenuProps) => {
   const { palette } = useTheme();
   const { fragment, setFragmentFromScroll } = useFragment();
   const fragmentRef = useRef(fragment);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
-  const nodes = parseInPageMenu(inPageMenu, { assetsPrefix, pagePath });
+  const nodes = parseInPageMenu(inPageMenu, {
+    assetsPrefix,
+    pagePath,
+    headingLevelsToShowInMenu: headingLevelsToShowInMenu,
+  });
   const productHeaderHeight = hasProductHeader ? PRODUCT_HEADER_HEIGHT : 0;
   const headerOffset = productHeaderHeight + SITE_HEADER_HEIGHT;
 
@@ -126,7 +135,8 @@ const GuideInPageMenu = ({
         sx={{
           maxHeight: `calc(100vh - ${headerOffset}px)`,
           overflowY: 'auto',
-          paddingY: '50px',
+          paddingTop: { xs: '50px', xl: showGuideFeedback ? '105px' : '50px' },
+          paddingBottom: '50px',
         }}
       >
         <Typography

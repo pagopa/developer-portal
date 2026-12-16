@@ -2,7 +2,12 @@ import ProductLayout, {
   ProductLayoutProps,
 } from '@/components/organisms/ProductLayout/ProductLayout';
 import { Product } from '@/lib/products/types';
-import { getCustomMessagesMapProps, getGuidePage } from '@/lib/api';
+import {
+  getCustomMessagesMapProps,
+  getGuidePage,
+  getProductGuideSurveyUrl,
+  getUrlReplaceMap,
+} from '@/lib/api';
 import React from 'react';
 import { ParseContentConfig } from 'gitbook-docs/parseContent';
 import { Metadata } from 'next';
@@ -12,7 +17,6 @@ import {
 } from '@/helpers/metadata.helpers';
 import GitBookTemplate from '@/components/templates/GitBookTemplate/GitBookTemplate';
 import { productPageToBreadcrumbs } from '@/helpers/breadcrumbs.helpers';
-import { getUrlReplaceMap } from '@/lib/api';
 import { generateStructuredDataScripts } from '@/helpers/generateStructuredDataScripts.helpers';
 import {
   breadcrumbItemByProduct,
@@ -22,6 +26,10 @@ import {
 } from '@/helpers/structuredData.helpers';
 import { notFound } from 'next/navigation';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
+import { browserEnv } from '@/browserConfig';
+import { getGuideSeoUrls } from '@/helpers/guideSeo.helpers';
+
+const { hideGuideFeedbackLink } = browserEnv.config;
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +65,7 @@ export async function generateMetadata(props: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { locale, productGuidePage, productSlug } = await props.params;
+
   const guidePageProps = await getGuidePage(
     productGuidePage ?? [''],
     locale,
@@ -67,34 +76,52 @@ export async function generateMetadata(props: {
     notFound();
   }
 
-  if (guidePageProps?.seo) {
-    return makeMetadataFromStrapi(guidePageProps?.seo);
-  }
-  return {
-    ...(guidePageProps?.version?.main ? {} : { robots: 'noindex, follow' }),
-    ...makeMetadata({
-      title: [
-        guidePageProps ? guidePageProps.page.title : '',
-        guidePageProps
-          ? [
-              guidePageProps.guide.name,
-              !guidePageProps.version.main && guidePageProps.version.name,
-            ]
+  const { seo, page, source, version } = guidePageProps;
+
+  const metadata: Metadata = seo
+    ? makeMetadataFromStrapi(seo)
+    : {
+        ...(version.main ? {} : { robots: 'noindex, follow' }),
+        ...makeMetadata({
+          title: [
+            page.title,
+            [guidePageProps.guide.name, !version.main && version.name]
               .filter(Boolean)
-              .join(' ')
-          : [],
-        guidePageProps ? guidePageProps.product.name : '',
-      ]
-        .filter(Boolean)
-        .join(' | '),
-      url: guidePageProps?.page.path,
-    }),
+              .join(' '),
+            guidePageProps.product.name,
+          ]
+            .filter(Boolean)
+            .join(' | '),
+          url: page.path,
+        }),
+      };
+
+  const { canonical, languages } = await getGuideSeoUrls({
+    currentLocale: locale,
+    guide: guidePageProps,
+    pagePath: page.path,
+    pathPrefix: source.pathPrefix,
+    version,
+  });
+
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      ...(canonical && { canonical }),
+      languages,
+    },
   };
 }
 
 const Page = async ({ params }: { params: Promise<Params> }) => {
   const { locale, productSlug, productGuidePage } = await params;
-  const [guidePageProps, urlReplaceMap, customMessagesMap] = await Promise.all([
+  const [
+    guidePageProps,
+    urlReplaceMap,
+    customMessagesMap,
+    productGuideSurveyUrl,
+  ] = await Promise.all([
     getGuidePage(productGuidePage ?? [''], locale, productSlug),
     getUrlReplaceMap(locale),
     getCustomMessagesMapProps(locale).catch((error: Error) => {
@@ -102,6 +129,12 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
         `Failed to fetch custom messages:\n${error.message}\n${error.stack}`
       );
       return new Map(); // Fallback to empty map if fetching custom messages fails
+    }),
+    getProductGuideSurveyUrl(locale).catch((error: Error) => {
+      if (!error.message.startsWith('404 - ')) {
+        console.warn('Failed to fetch the product guide survey URL', error);
+      }
+      return undefined;
     }),
   ]);
 
@@ -184,9 +217,13 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
     >
       <GitBookTemplate
         menuName={productGuidePageProps.guide.name}
+        productGuideSurveyUrl={productGuideSurveyUrl}
         initialBreadcrumbs={initialBreadcrumbs}
         versionName={productGuidePageProps.version.name}
         {...productGuidePageProps}
+        showGuideFeedback={
+          !hideGuideFeedbackLink && Boolean(productGuideSurveyUrl)
+        }
       />
     </ProductLayout>
   );

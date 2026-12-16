@@ -1,5 +1,6 @@
 aws_region        = "eu-south-1"
 environment       = "uat"
+enable_backup     = false
 github_repository = "pagopa/developer-portal"
 
 tags = {
@@ -40,6 +41,7 @@ create_chatbot            = true
 ac_integration_is_enabled = false
 docs_redirect_is_enabled  = false
 website_is_standalone     = true
+enable_regional_waf       = false
 
 chatbot_models = {
   provider      = "google"

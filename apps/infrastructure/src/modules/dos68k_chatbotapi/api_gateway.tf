@@ -5,6 +5,9 @@ resource "aws_api_gateway_rest_api" "chatbotapi" {
   name        = "${local.prefix}-chatbotapi-rest-api"
   description = "dos68k Chatbot API Gateway"
 
+  # The default execute-api endpoint only supports TLS 1.0 and is not used.
+  disable_execute_api_endpoint = true
+
   body = templatefile("${path.module}/openapi/api-spec.json.tpl", {
     api_name     = "${local.prefix}-chatbotapi-rest-api"
     nlb_base_uri = "http://${module.nlb.dns_name}:${local.container_port}"

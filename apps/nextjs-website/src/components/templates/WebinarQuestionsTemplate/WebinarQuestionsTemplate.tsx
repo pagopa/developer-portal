@@ -8,7 +8,7 @@ import { getWebinarQuestionList } from '@/lib/webinarApi';
 import Spinner from '@/components/atoms/Spinner/Spinner';
 import useSWR from 'swr';
 import PageNotFound from '@/app/[locale]/not-found';
-import { fetchWebinarsQuestionsIntervalMs } from '@/config';
+import { browserEnv } from '@/browserConfig';
 import { useUser } from '@/helpers/user.helper';
 import WebinarQuestionsTable from '@/components/organisms/WebinarQuestionsTable/WebinarQuestionsTable';
 import { useTranslations } from 'next-intl';
@@ -21,13 +21,13 @@ type WebinarQuestionsTemplateProps = {
 const WebinarQuestionsTemplate = ({
   webinar,
 }: WebinarQuestionsTemplateProps) => {
-  const { user, loading } = useUser();
+  const { user, loading, isLoggingOut } = useUser();
   const { webinarState, setWebinar } = useWebinar();
   const t = useTranslations('webinar.questionList');
   const [questions, setQuestions] = useState<readonly WebinarQuestion[]>([]);
 
   const { data, error } = useSWR(webinar.slug, getWebinarQuestionList, {
-    refreshInterval: fetchWebinarsQuestionsIntervalMs,
+    refreshInterval: browserEnv.config.fetchWebinarsQuestionsIntervalMs,
   });
 
   useEffect(() => {
@@ -40,6 +40,9 @@ const WebinarQuestionsTemplate = ({
     setQuestions(data ?? []);
   }, [data]);
 
+  if (isLoggingOut) {
+    return <Spinner />;
+  }
   if (error || (!loading && !user)) return <PageNotFound />;
   else if (!data || loading || !user) return <Spinner />;
   else {

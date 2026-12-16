@@ -108,6 +108,18 @@ variable "next_public_feedback_form_enabled" {
   default     = false
 }
 
+variable "next_public_ff_qualtrics" {
+  type        = bool
+  description = "Defines if the Qualtrics feature should be enabled"
+  default     = false
+}
+
+variable "next_public_ff_webinars" {
+  type        = bool
+  description = "Defines if the webinars feature should be enabled"
+  default     = false
+}
+
 variable "next_public_mixpanel_api_host" {
   type        = string
   description = "Mixpanel API host for the OpenNext server"
@@ -136,7 +148,6 @@ variable "vpc" {
 
 variable "webinar_video_api" {
   type = object({
-    ingest_url          = string
     base_url            = string
     interval_in_seconds = number
     enabled             = bool
@@ -167,4 +178,10 @@ variable "cognito_authenticated_user_role_id" {
 variable "cognito_authenticated_host_user_role_id" {
   type        = string
   description = "The ID of the IAM role for authenticated host users from the auth module"
+}
+
+variable "enable_regional_waf" {
+  type        = bool
+  description = "Enable the shared Regional WAF for public endpoints."
+  default     = false
 }

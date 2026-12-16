@@ -33,6 +33,8 @@ jobs:
     name: Add assignee
     needs: add_labels
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
 
     steps:
       - name: Assign PR

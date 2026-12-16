@@ -1,5 +1,6 @@
 aws_region        = "eu-south-1"
 environment       = "dev"
+enable_backup     = true
 github_repository = "pagopa/developer-portal"
 
 tags = {
@@ -41,7 +42,7 @@ rds_cms_scaling_configuration = {
 }
 
 create_chatbot            = true
-create_dos68k_chatbotapi  = true
+create_dos68k_chatbotapi  = false
 ac_integration_is_enabled = true
 docs_redirect_is_enabled  = false
 
@@ -61,3 +62,4 @@ chatbot_models = {
 }
 
 ecs_chatbotapi_enable_scheduled_scaling = true
+enable_regional_waf                     = false

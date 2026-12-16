@@ -1,7 +1,9 @@
-import { defaultOgTagImage, websiteName } from '@/config';
+import { browserEnv } from '@/browserConfig';
 import type { SEO } from '@/lib/seo/types';
 import { Metadata, ResolvedMetadata } from 'next';
 import { SUPPORTED_LOCALES } from '@/locales';
+
+const { websiteName, defaultOgTagImage } = browserEnv.config;
 
 type MakeMetadataParams = {
   readonly parent?: ResolvedMetadata;
@@ -13,6 +15,11 @@ type MakeMetadataParams = {
 };
 
 type MakeMetadataFunction = (params: MakeMetadataParams) => Metadata;
+
+type LocalizedPath = {
+  readonly langCode: string;
+  readonly path: string;
+};
 
 export const makeMetadata: MakeMetadataFunction = ({
   parent,
@@ -136,4 +143,24 @@ const enhanceTwitterMetadata = (
   });
 
   return enhancedTwitter;
+};
+
+export const makeHreflangUrls = (
+  localizedPaths: readonly LocalizedPath[]
+): Readonly<Record<string, string>> => {
+  if (localizedPaths.length < 2) {
+    return {};
+  }
+  const languages = Object.fromEntries(
+    localizedPaths.map(({ langCode, path }) => [langCode, path])
+  );
+
+  const italianPath = localizedPaths.find(
+    ({ langCode }) => langCode === 'it'
+  )?.path;
+
+  return {
+    ...languages,
+    ...(italianPath && { 'x-default': italianPath }),
+  };
 };

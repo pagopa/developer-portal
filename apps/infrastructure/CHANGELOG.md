@@ -1,5 +1,150 @@
 # infrastructure
 
+## 14.16.1
+
+### Patch Changes
+
+- e873e6b: Increase Langfuse ClickHouse ECS task and container memory from 4 GB to 8 GB to fix out-of-memory kills (exit code 137)
+
+## 14.16.0
+
+### Minor Changes
+
+- 946e821: Enable blocking mode for all WAF rules in production and remove the WAFs from dev and uat
+- 6048d83: Disable the default execute-api endpoint on the chatbot and dos68k REST APIs, enforce TLS 1.2 on the webinar metrics REST API default endpoint (still used by external clients), and codify the TLS 1.2 policy on the chatbot custom domain.
+- 5201aa9: Update the infrastructure configuration for the `NEXT_PUBLIC_FF_QUALTRICS` feature flag.
+
+## 14.15.0
+
+### Minor Changes
+
+- 8a727a7: Restrict the docs.pagopa.it CloudFront distribution GitBook origin to HTTPS-only with TLSv1.2.
+- 5d6e235: Increase the webinar metrics Lambda CloudWatch log group retention from 14 to 30 days.
+
+## 14.14.0
+
+### Minor Changes
+
+- 7af3530: Restrict GitHub Actions token permissions to the minimum required by each workflow job.
+
+## 14.13.0
+
+### Minor Changes
+
+- 202193d: Add optional Regional WAF integration for the OpenNext website.
+
+## 14.12.0
+
+### Minor Changes
+
+- 464f8ce: Add count-only WAF monitoring for the production CMS and Langfuse public load balancers.
+
+## 14.11.0
+
+### Minor Changes
+
+- 46a3a7b: Remove obsolete Matomo environment variables from the CloudFront configuration.
+- 020ba9e: Enable the webinars feature flag in all environments.
+
+## 14.10.0
+
+### Minor Changes
+
+- 43b7fdf: Add CloudWatch alarms for Langfuse ClickHouse running task counts.
+- 93abc71: Schedule the chatbot vector index refresh to run every Monday at 2:00 AM UTC.
+
+## 14.9.0
+
+### Minor Changes
+
+- caf9bac: Ensure the webinar heartbeat S3 bucket retains its AWS Backup tag in production.
+
+## 14.8.0
+
+### Minor Changes
+
+- e0616e5: feat(video-streaming): Set configurable minimum watch percentage for certificate generation.
+
+  We introduced the `webinar_certificate_min_watch_percentage` configuration variable for the Video Streaming module. This allows administrators to globally control the minimum fraction of a webinar required for a user to be eligible for a certificate (e.g., 0.6 for 60%).
+
+  This change also ensures the `MIN_WATCH_PERCENTAGE` environment variable is explicitly set in the webinar certificate Lambda, preventing a resource removal issue seen in Terraform plans.
+
+### Patch Changes
+
+- 423baf8: Remove the unused FETCH_FROM_STRAPI environment variable.
+
+## 14.7.0
+
+### Minor Changes
+
+- f6dd629: Configure CORS on the CMS media library CloudFront response headers policy so the portal and CMS domains can load media assets.
+- 63ef0dd: Tag the production Langfuse ClickHouse EFS file system for backups.
+
+## 14.6.0
+
+### Minor Changes
+
+- a0d5ae3: Prevent overlapping ClickHouse tasks during Langfuse deployments by setting deployment maximum/minimum healthy percentages to 100/0 and disabling Availability Zone rebalancing. ClickHouse deployments now stop the existing task before starting its replacement, causing brief downtime.
+
+  Enable deployment circuit breakers for ClickHouse, Langfuse web, and Langfuse worker. Automatically roll back failed web and worker deployments, but leave rollback disabled for ClickHouse.
+
+### Patch Changes
+
+- 51fa7e0: Enable point-in-time recovery for production chatbot DynamoDB tables and tag production DynamoDB tables for backups.
+
+## 14.5.0
+
+### Minor Changes
+
+- 7390d8a: Tag the production CMS and website static-content S3 buckets for backups, and enable versioning on the website bucket.
+
+## 14.4.0
+
+### Minor Changes
+
+- 1848b7f: Add the `Backup=True` tag to the production CMS and Langfuse Aurora clusters to support backup management.
+
+## 14.3.1
+
+### Patch Changes
+
+- 5b8dcb4: Redeploy the webinar metrics API when its resource, method, or integration configuration changes.
+- 5b8dcb4: Remove unused IVS_CHANNEL_ARN environment variable and webinar_metrics_channel_key parameter from video streaming Terraform module.
+
+  The Lambda function webinar_metrics no longer uses the IVS_CHANNEL_ARN environment variable. Clean up unused variables in:
+
+  - `apps/infrastructure/src/modules/video_streaming/lambda.tf` - removed IVS_CHANNEL_ARN from environment variables
+  - `apps/infrastructure/src/modules/video_streaming/variables.tf` - removed webinar_metrics_channel_key variable
+  - `apps/infrastructure/src/main.tf` - removed webinar_metrics_channel_key parameter
+  - `apps/infrastructure/src/modules/video_streaming/README.md` - removed variable documentation
+
+## 14.3.0
+
+### Minor Changes
+
+- 6581832: Add regional AWS Backup plans and vaults in `eu-south-1` and `eu-central-1`, with daily snapshots, 35-day retention, governance-mode Vault Lock, and SNS notifications for failed or expired jobs. Select resources tagged `Backup=True` and grant the backup role S3 backup permissions. Enable versioning and the backup-selection tag for the production video recordings bucket, and expose backup plan, vault, role, and notification topic details in Terraform outputs.
+- d1d9745: Remove the unused webinar heartbeat ingest URL from the website infrastructure configuration.
+- b20dba1: Enable the webinar heartbeat in production.
+
+## 14.2.2
+
+### Patch Changes
+
+- 65d1dfd: Extend Langfuse database backups to 35 days in production and 7 days in other environments.
+
+## 14.2.1
+
+### Patch Changes
+
+- f651807: Enable point-in-time recovery for webinar DynamoDB tables.
+- 6ddf6bc: Add Qualtrics and webinars feature-flag configuration to the website deployment, enabled in the dev environment.
+
+## 14.2.0
+
+### Minor Changes
+
+- 8c59763: Update the development CMS deployment to use a newer application image.
+
 ## 14.1.0
 
 ### Minor Changes

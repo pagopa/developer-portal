@@ -44,8 +44,12 @@ resource "aws_ssm_parameter" "strapi_api_token" {
 
 
 module "opennext" {
-  source  = "pagopa-dx/aws-open-next/aws"
-  version = "~> 2.1"
+  source = "git::https://github.com/pagopa/dx.git//infra/modules/aws_open_next?ref=f1769290dfb4d8d3b329f2d767d1ac7616140d71"
+
+  providers = {
+    aws           = aws
+    aws.us-east-1 = aws.us-east-1
+  }
 
   custom_domain = {
     domain_name         = var.dns_domain_name
@@ -60,7 +64,6 @@ module "opennext" {
     environment_variables = {
       NEXT_PUBLIC_COOKIE_DOMAIN_SCRIPT                  = aws_ssm_parameter.cookie_domain_script.value
       ENVIRONMENT                                       = var.environment
-      FETCH_FROM_STRAPI                                 = "true"
       NEXT_PUBLIC_CHATBOT_ACTIVE                        = var.create_chatbot ? "true" : "false"
       NEXT_PUBLIC_CHATBOT_HOST                          = var.create_chatbot ? "https://api.chatbot.${var.dns_domain_name}" : ""
       NEXT_PUBLIC_CHAT_MAX_HISTORY_MESSAGES             = "5"
@@ -69,6 +72,8 @@ module "opennext" {
       NEXT_PUBLIC_COGNITO_USER_POOL_ID                  = var.cognito_user_pool_id
       NEXT_PUBLIC_COGNITO_USER_POOL_WEB_CLIENT_ID       = var.cognito_user_pool_client_id
       NEXT_PUBLIC_ENVIRONMENT                           = var.environment
+      NEXT_PUBLIC_FF_QUALTRICS                          = tostring(var.next_public_ff_qualtrics)
+      NEXT_PUBLIC_FF_WEBINARS                           = tostring(var.next_public_ff_webinars)
       NEXT_PUBLIC_I18N_ACTIVE_LANGUAGES                 = "false"
       NEXT_PUBLIC_MIXPANEL_API_HOST                     = var.next_public_mixpanel_api_host
       NEXT_PUBLIC_MIXPANEL_TOKEN                        = aws_ssm_parameter.mixpanel_token.value
@@ -91,7 +96,6 @@ module "opennext" {
       STATIC_CONTENTS_URL                               = format("https://static-contents.%s", var.dns_domain_name)
       S3_SOAP_API_METADATA_JSON_PATH                    = "soap-api/soap-api-metadata.json"
       ALLOW_CRAWLER                                     = var.environment == "prod" ? "true" : "false"
-      NEXT_PUBLIC_WEBINAR_HEARTBEAT_URL                 = var.webinar_video_api.ingest_url
       NEXT_PUBLIC_VIDEO_API_BASE_URL                    = var.webinar_video_api.base_url
       NEXT_PUBLIC_WEBINAR_HEARTBEAT_INTERVAL_IN_SECONDS = tostring(var.webinar_video_api.interval_in_seconds)
       NEXT_PUBLIC_WEBINAR_HEARTBEAT_ENABLED             = var.webinar_video_api.enabled ? "true" : "false"
@@ -99,6 +103,8 @@ module "opennext" {
   }
 
   alarms_actions = [var.alerting_topic_arn]
+
+  enable_waf = var.enable_regional_waf
 
   vpc = var.vpc
 

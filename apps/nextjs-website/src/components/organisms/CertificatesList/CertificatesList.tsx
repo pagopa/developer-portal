@@ -9,20 +9,24 @@ import InfoIcon from '@mui/icons-material/Info';
 import React from 'react';
 import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
+import Spinner from '@/components/atoms/Spinner/Spinner';
+import { notFound } from 'next/navigation';
+import { trackCertificateEvent } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
   webinars: readonly Webinar[];
 };
 
 const handleDownload = async (
+  webinarId: string,
   userName: string,
   webinarName: string,
   title: string,
   subtitle: string,
   certification: string,
   attended: string,
-  createdOn?: string,
-  createdAt?: string
+  createdOn: string,
+  createdAt: string
 ) => {
   const [{ pdf }, { default: CertificateTemplate }] = await Promise.all([
     import('@react-pdf/renderer'),
@@ -41,6 +45,7 @@ const handleDownload = async (
       attended={attended}
     />
   ).toBlob();
+  trackCertificateEvent('generated_certificate', webinarId, webinarName);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   // eslint-disable-next-line functional/immutable-data
@@ -56,20 +61,47 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
   const t = useTranslations();
   const locale = useLocale();
 
-  const { userFullName, webinarCertificates, webinarSubscriptions } = useUser();
+  const {
+    userFullName,
+    webinarCertificates,
+    webinarDataLoading,
+    canUseWebinarFeatures,
+    loading,
+  } = useUser();
 
-  const certificateDatesBySlug = new Map(
-    webinarSubscriptions
-      ?.filter((webinar) => webinar.certificateCreatedAt && webinar.webinarId)
-      .map((webinar) => [webinar.webinarId, webinar.certificateCreatedAt]) ?? []
-  );
+  if (loading) {
+    return <Spinner />;
+  }
+
+  if (!canUseWebinarFeatures) {
+    notFound();
+  }
+
+  if (webinarDataLoading) {
+    return <Spinner />;
+  }
 
   const filteredWebinars = webinars.filter((webinar) =>
-    webinarCertificates.includes(webinar.slug)
+    webinarCertificates.some(
+      (certificate) => certificate.webinarid === webinar.slug
+    )
   );
 
   const cardsToShow = filteredWebinars.map((webinar) => {
-    const certificateCreatedAt = certificateDatesBySlug.get(webinar.slug);
+    const certificate = webinarCertificates.find(
+      (certificate) => certificate.webinarid === webinar.slug
+    );
+
+    const certificateCreatedAt = certificate?.reached_80_percent_at;
+
+    const formattedCertificateDate = certificateCreatedAt
+      ? new Date(
+          certificateCreatedAt.replace(' UTC', 'Z').replace(' ', 'T')
+        ).toLocaleString(locale, {
+          dateStyle: 'long',
+          timeStyle: 'short',
+        })
+      : '';
 
     return {
       title: webinar.title,
@@ -77,24 +109,24 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
       useSrc: false,
       ctaLabel: t('profile.certificateList.cta'),
       endIcon: <DownloadIcon />,
-      onClick: () =>
+      onClick: () => {
+        trackCertificateEvent(
+          'certificate_download_requested',
+          webinar.slug,
+          webinar.title
+        );
         handleDownload(
+          webinar.slug,
           userFullName,
           webinar.title,
           t('profile.certificateList.certificate.title'),
           t('profile.certificateList.certificate.subtitle'),
           t('profile.certificateList.certificate.certification'),
           t('profile.certificateList.certificate.attended'),
-          certificateCreatedAt
-            ? new Date(certificateCreatedAt).toLocaleString(locale, {
-                dateStyle: 'long',
-                timeStyle: 'short',
-              })
-            : undefined,
-          certificateCreatedAt
-            ? t('profile.certificateList.certificate.createdAt')
-            : undefined
-        ),
+          formattedCertificateDate,
+          t('profile.certificateList.certificate.createdAt')
+        );
+      },
       image: (
         <Box
           borderRadius={'16px'}
@@ -145,6 +177,7 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
           }
         >
           <Typography
+            component='div'
             color={palette.text.primary}
             fontWeight={400}
             fontSize={'14px'}
@@ -154,6 +187,9 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
             {t.rich('profile.certificateList.body', {
               strong: (chunks) => <strong>{chunks}</strong>,
               br: () => <br></br>,
+              mail: (chunks) => <a href={`mailto:${chunks}`}>{chunks}</a>,
+              ul: (chunks) => <ul style={{ paddingLeft: '24px' }}>{chunks}</ul>,
+              li: (chunks) => <li>{chunks}</li>,
             })}
           </Typography>
         </GenericAlertBanner>

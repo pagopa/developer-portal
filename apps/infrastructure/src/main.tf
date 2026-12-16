@@ -81,6 +81,7 @@ data "http" "docs_redirect_cf_function_code" {
 }
 
 # Init IaC resources ##########################################################
+
 module "identity" {
   source            = "./identity"
   github_repository = var.github_repository
@@ -155,7 +156,10 @@ module "website" {
 
   next_cms_interlan_alb_dns_name    = module.cms.internal_load_balancer.dns_name
   next_public_feedback_form_enabled = true
+  next_public_ff_qualtrics          = true
+  next_public_ff_webinars           = true
   next_public_mixpanel_api_host     = var.next_public_mixpanel_api_host
+  enable_regional_waf               = var.enable_regional_waf
 
   vpc = {
     id              = module.cms.vpc.id
@@ -165,10 +169,9 @@ module "website" {
   next_public_soap_api_page_active = true
 
   webinar_video_api = {
-    ingest_url          = "${module.video_streaming.video_api_base_url}/ingest"
     base_url            = module.video_streaming.video_api_base_url
     interval_in_seconds = 60
-    enabled             = var.environment == "prod" ? false : true
+    enabled             = true
   }
 
 }
@@ -223,6 +226,7 @@ module "chatbot" {
   github_repository             = var.github_repository
   ecs_monitoring                = var.chatbot_ecs_monitoring
   models                        = var.chatbot_models
+  enable_waf                    = var.enable_regional_waf
 
   hosted_zone_id = module.core.hosted_zone_id
 }
@@ -307,14 +311,12 @@ module "video_streaming" {
   environment        = var.environment
   alerting_email     = module.core.alerting_email
   strapi_api_url     = "https://${keys(var.dns_domain_name_cms)[0]}"
-  # Right now only one channel is supported for metrics, so we can directly reference it here. 
-  # In the future, if more channels are added and we want to use them for metrics, we can change this to a list of ARNs or similar.
-  webinar_metrics_channel_key = "channell-01"
-  github_repository           = var.github_repository
+  github_repository  = var.github_repository
 
   cognito_user_pool_endpoint  = module.auth.cognito_user_pool.endpoint
   cognito_user_pool_client_id = module.auth.cognito_user_pool.client_id
 
+  enable_waf = var.enable_regional_waf
 }
 
 ################################################################################
@@ -359,4 +361,60 @@ module "dos68k_chatbotapi" {
   redis_nlb_security_group_id = var.create_chatbot ? module.chatbot[0].security_groups.redis : ""
 
   enable_scheduled_scaling = var.ecs_chatbotapi_enable_scheduled_scaling
+}
+
+##################
+### AWS Backup ###
+##################
+
+module "backup_eu_south_1" {
+  count  = var.enable_backup ? 1 : 0
+  source = "./modules/backup"
+
+  providers = {
+    aws = aws.eu-south-1
+  }
+
+  environment = local.env_short[var.environment]
+  region      = "eu-south-1"
+}
+
+module "backup_eu_central_1" {
+  count  = var.enable_backup ? 1 : 0
+  source = "./modules/backup"
+
+  providers = {
+    aws = aws.eu-central-1
+  }
+
+  environment = local.env_short[var.environment]
+  region      = "eu-central-1"
+}
+
+module "regional_waf" {
+  count  = var.enable_regional_waf ? 1 : 0
+  source = "./modules/waf"
+
+  providers = {
+    aws = aws.eu-south-1
+  }
+
+  # Keep the deployed ACL and CloudWatch metric names across the address move.
+  environment        = var.environment
+  name               = "devportal-${var.environment}-public-alb-waf"
+  metric_name_prefix = "devportal-${var.environment}-alb"
+
+  alerting = {
+    topic_arn = module.core.alerting_topic_arn
+  }
+  associated_resource_arns = merge(
+    {
+      cms             = module.cms.public_load_balancer_arn
+      webinar_metrics = module.video_streaming.webinar_metrics_stage_arn
+    },
+    var.create_chatbot ? { langfuse = module.chatbot[0].langfuse_load_balancer_arn } : {}
+  )
+  # WAF samples can include API keys sent to the webinar metrics stage.
+  sampled_requests_enabled = false
+  tags                     = var.tags
 }

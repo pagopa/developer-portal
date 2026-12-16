@@ -1,5 +1,136 @@
 # nextjs-website
 
+## 17.6.10
+
+### Patch Changes
+
+- c9173b5: Fix inline code styling in webinar answers
+
+## 17.6.9
+
+### Patch Changes
+
+- ddfd4a4: Track successful webinar certificate generation
+
+## 17.6.8
+
+### Patch Changes
+
+- bffeada: Fix webinar question buttons accessibility
+
+## 17.6.7
+
+### Patch Changes
+
+- 2d18170: Update certificate list disclaimer
+- 9f85866: Track webinar certificate download
+
+## 17.6.6
+
+### Patch Changes
+
+- 869654f: Read the guide feedback survey URL from Strapi.
+- 869654f: Add a persistent, responsive feedback button to all product guide pages.
+
+## 17.6.5
+
+### Patch Changes
+
+- 9f04609: Add hreflang attributes to pages
+
+## 17.6.4
+
+### Patch Changes
+
+- c1adcf3: Show consent banner on on-demand webinars
+
+## 17.6.3
+
+### Patch Changes
+
+- ee5ae23: Fix login flow from webinar page
+- 9151fe7: Fix redirect page when user is in profile pages without being logged
+- 430fd4e: Fix logout redirects on protected pages.
+- bc50b28: Hide chatbot history pagination when no sessions are available
+
+## 17.6.2
+
+### Patch Changes
+
+- ccf71e7: Add embedded data to Qualtrics
+
+## 17.6.1
+
+### Patch Changes
+
+- ee8bbe4: Remove config.ts
+- 1346067: Remove Matomo scripts
+- 423baf8: Remove the unused FETCH_FROM_STRAPI environment variable.
+- Updated dependencies [ee8bbe4]
+- Updated dependencies [f30d96f]
+  - gitbook-docs@2.4.3
+
+## 17.6.0
+
+### Minor Changes
+
+- 60dc205: Update Quick Start Guide fetcher to reflect Strapi update to v5.61.0
+
+## 17.5.6
+
+### Patch Changes
+
+- 1febf93: Update styles of Feature editorial component
+- b2fd325: Update certificates list information text
+
+## 17.5.5
+
+### Patch Changes
+
+- ffb7e6d: Restrict webinar certificates and heartbeat to internal users
+
+## 17.5.4
+
+### Patch Changes
+
+- ab0b670: Move sessionStorage check in UserCancellationSnackbar to a useEffect to prevent 500 error on page request from browser
+
+## 17.5.3
+
+### Patch Changes
+
+- 2a6c39c: Fix unlisted webinar certificates visibility
+
+## 17.5.2
+
+### Patch Changes
+
+- e7a13c8: Update the text on the certificates page
+
+## 17.5.1
+
+### Patch Changes
+
+- 9ce34b7: Update webinar certificates to use the new API response and completion date
+
+## 17.5.0
+
+### Minor Changes
+
+- 82c04db: Add Mixpanel tracking
+
+## 17.4.8
+
+### Patch Changes
+
+- 4842ede: Add feature flag for webinar certificates and analytics
+
+## 17.4.7
+
+### Patch Changes
+
+- dda0a45: remove an always true condition on CaseHistoryPageTemplate component
+
 ## 17.4.6
 
 ### Patch Changes

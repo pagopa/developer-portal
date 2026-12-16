@@ -2,6 +2,10 @@ resource "aws_api_gateway_rest_api" "api" {
   name        = "${local.prefix}-rest-api-gateway"
   description = "Chatbot API Gateway"
 
+  # Clients must use the custom domain below, which enforces TLS 1.2.
+  # The default execute-api endpoint only supports TLS 1.0.
+  disable_execute_api_endpoint = true
+
   endpoint_configuration {
     types = ["REGIONAL"]
   }
@@ -30,6 +34,8 @@ resource "aws_api_gateway_base_path_mapping" "path_mapping" {
 resource "aws_api_gateway_domain_name" "domain_name" {
   domain_name              = "api.${var.dns_chatbot_hosted_zone.name}"
   regional_certificate_arn = module.ssl_certificate.acm_certificate_arn
+  security_policy          = "SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09"
+  endpoint_access_mode     = "BASIC"
 
   endpoint_configuration {
     types = ["REGIONAL"]

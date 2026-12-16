@@ -1,9 +1,10 @@
 import {
+  makeHreflangUrls,
   makeMetadata,
   makeMetadataFromStrapi,
 } from '@/helpers/metadata.helpers';
 import { Metadata } from 'next';
-import { baseUrl } from '@/config';
+import { browserEnv } from '@/browserConfig';
 import { getCaseHistory } from '@/lib/api';
 import CaseHistoryPageTemplate from '@/components/templates/CaseHistoryTemplate/CaseHistoryPageTemplate';
 import { generateStructuredDataScripts } from '@/helpers/generateStructuredDataScripts.helpers';
@@ -12,6 +13,7 @@ import {
   getItemFromPaths,
 } from '@/helpers/structuredData.helpers';
 import { notFound } from 'next/navigation';
+import { CaseHistoriesRepository } from '@/lib/caseHistories';
 
 type Params = {
   locale: string;
@@ -28,15 +30,26 @@ export async function generateMetadata(props: {
     notFound();
   }
 
-  if (caseHistory?.seo) {
-    return makeMetadataFromStrapi(caseHistory.seo);
-  }
+  const metadata = caseHistory.seo
+    ? makeMetadataFromStrapi(caseHistory.seo)
+    : makeMetadata({
+        title: caseHistory.title,
+        url: `${browserEnv.config.baseUrl}/${locale}/case-histories/${caseHistory.slug}`,
+        langCode: locale,
+      });
 
-  return makeMetadata({
-    title: caseHistory.title,
-    url: `${baseUrl}/${locale}/case-histories/${caseHistory.slug}`,
-    langCode: locale,
-  });
+  const localizedPaths = await CaseHistoriesRepository.getLocalizedPaths(
+    locale,
+    caseHistory
+  );
+
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      languages: makeHreflangUrls(localizedPaths),
+    },
+  };
 }
 
 const Page = async (props: { params: Promise<Params> }) => {
