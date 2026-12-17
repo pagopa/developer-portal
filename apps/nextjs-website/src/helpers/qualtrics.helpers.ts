@@ -7,6 +7,7 @@ interface QualtricsWindow extends Window {
       readonly run: (options?: {
         readonly jsExpressionValues: {
           readonly WebinarCompleted: boolean;
+          readonly WebinarIsLive: boolean;
         };
         // eslint-disable-next-line functional/no-return-void
       }) => void;
@@ -14,7 +15,7 @@ interface QualtricsWindow extends Window {
   };
 }
 
-export const triggerWebinarCompleted = async () => {
+export const triggerWebinarCompleted = async (isLive: boolean) => {
   const api = (window as QualtricsWindow).QSI?.API;
 
   if (!api) {
@@ -29,6 +30,7 @@ export const triggerWebinarCompleted = async () => {
   api.run({
     jsExpressionValues: {
       WebinarCompleted: true,
+      WebinarIsLive: isLive,
     },
   });
 };
