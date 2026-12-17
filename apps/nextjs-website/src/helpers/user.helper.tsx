@@ -115,6 +115,19 @@ const useUserState = () => {
     await fetchUserAndWebinarData();
   }, [fetchUserAndWebinarData]);
 
+  const reloadWebinarCertificates = useCallback(async () => {
+    if (isLoaded || webinarDataLoading) {
+      return;
+    }
+
+    setWebinarDataLoading(true);
+
+    await getUserWebinarCertificates()
+      .then(setCertificates)
+      .catch(() => undefined)
+      .finally(() => setWebinarDataLoading(false));
+  }, [isLoaded, webinarDataLoading]);
+
   useEffect(() => {
     // Keep protected pages covered until sign-out reaches a public page.
     if (!user && !shouldRedirectAfterLogout(pathname)) {
@@ -180,6 +193,7 @@ const useUserState = () => {
     setUserAttributes,
     aligned,
     reloadUser,
+    reloadWebinarCertificates,
     isUserLoggedIn,
     userFullName,
     canUseWebinarFeatures,

@@ -6,7 +6,7 @@ import CardsGrid from '@/components/molecules/CardsGrid/CardsGrid';
 import DownloadIcon from '@mui/icons-material/Download';
 import GenericAlertBanner from '@/components/molecules/GenericAlertBanner/GenericAlertBanner';
 import InfoIcon from '@mui/icons-material/Info';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
@@ -66,8 +66,17 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
     webinarCertificates,
     webinarDataLoading,
     canUseWebinarFeatures,
+    reloadWebinarCertificates,
     loading,
   } = useUser();
+
+  useEffect(() => {
+    if (canUseWebinarFeatures) {
+      reloadWebinarCertificates();
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canUseWebinarFeatures]);
 
   if (loading) {
     return <Spinner />;
