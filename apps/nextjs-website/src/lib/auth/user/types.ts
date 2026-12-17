@@ -25,6 +25,8 @@ export type DevPortalUser = CognitoUser & {
 
 export type UserPreferences = {
   readonly subscribedWebinarSlugs: readonly string[];
+  readonly consentModalDismissedAt?: number;
+  readonly consentModalDoNotShowAgain?: boolean;
 };
 
 export type SignUpUserData = {

@@ -22,6 +22,13 @@
   "profile": {
     "title": "Profile",
     "agreements": {
+      "consentUpdateModal": {
+        "title": "Consents and privacy",
+        "description": "Update your preferences",
+        "close": "Close",
+        "doNotShowAgain": "Don't show again",
+        "error": "An error occurred while saving your preferences. Please try again."
+      },
       "newsletter": {
         "description": "Send me emails regarding resources and product updates. If enabled, PagoPA will send you useful and pertinent emails from time to time.",
         "error": {

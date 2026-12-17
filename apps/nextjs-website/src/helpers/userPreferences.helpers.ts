@@ -48,3 +48,27 @@ export function mergeUserPreferencesToAttributes(
     'custom:user_preferences': userPreferencesToString,
   };
 }
+
+export function shouldShowConsentModal(
+  preferences: UserPreferences,
+  dismissedInCurrentSession: boolean
+): boolean {
+  if (preferences.consentModalDoNotShowAgain) {
+    return false;
+  }
+  if (dismissedInCurrentSession) {
+    return false;
+  }
+  if (preferences.consentModalDismissedAt === undefined) {
+    return true;
+  }
+  const startOfToday = new Date().setHours(0, 0, 0, 0);
+  return preferences.consentModalDismissedAt < startOfToday;
+}
+export function getConsentModalSessionKey(userId: string): string {
+  return `consentModalDismissed-${userId}`;
+}
+export function isConsentModalDismissedInSession(userId: string): boolean {
+  const key = getConsentModalSessionKey(userId);
+  return sessionStorage.getItem(key) === 'true';
+}
