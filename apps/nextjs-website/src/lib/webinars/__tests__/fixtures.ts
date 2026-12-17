@@ -144,6 +144,7 @@ export const webinarProps = {
   description: 'Webinar Description',
   slug: 'webinar-title',
   isVisibleInList: true,
+  disableQuestions: false,
   speakers: [
     {
       name: 'Speaker Name',
