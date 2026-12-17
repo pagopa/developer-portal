@@ -6,10 +6,6 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
 } from '@mui/material';
 import { WebinarQuestionsForm } from '@/components/organisms/WebinarQuestionsForm/WebinarQuestionsForm';
 import { WebinarState } from '@/helpers/webinar.helpers';
@@ -22,6 +18,8 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import VideoJsPlayer from '@/components/atoms/VideoJsPlayer/VideoJsPlayer';
 import Image from 'next/image';
+import { useUser } from '@/helpers/user.helper';
+import { triggerWebinarCompleted } from '@/helpers/qualtrics.helpers';
 
 type WebinarPlayerSectionProps = {
   webinar: Webinar;
@@ -43,6 +41,7 @@ const WebinarPlayerSection = ({
   setIsVideoPlaying,
 }: WebinarPlayerSectionProps) => {
   const searchParams = useSearchParams();
+  const { user } = useUser();
   const chapterParam = searchParams.get('chapter');
   const t = useTranslations('webinar');
   const { palette } = useTheme();
@@ -59,7 +58,6 @@ const WebinarPlayerSection = ({
       isLiveStreamAvailable,
     [webinarState, isLiveStreamAvailable]
   );
-  const [isFeedbackDialogOpen, setIsFeedbackDialogOpen] = useState(false);
 
   if (!isPlayerVisible) {
     return webinar.playerCoverImageUrl ? (
@@ -130,33 +128,12 @@ const WebinarPlayerSection = ({
                 chapters={webinar.chapters}
                 webvttContent={webinar.webvttContent}
                 setIsVideoPlaying={setIsVideoPlaying}
-                onVideoEnded={() => setIsFeedbackDialogOpen(true)}
+                onVideoEnded={() => {
+                  if (user?.attributes['custom:survey_accepted'] === 'true') {
+                    triggerWebinarCompleted().catch(console.error);
+                  }
+                }}
               />
-              <Dialog
-                open={isFeedbackDialogOpen}
-                onClose={() => setIsFeedbackDialogOpen(false)}
-                fullWidth
-                maxWidth='sm'
-              >
-                <DialogTitle>{t('feedbackDialog.title')}</DialogTitle>
-
-                <DialogContent>
-                  <Typography>{t('feedbackDialog.description')}</Typography>
-                </DialogContent>
-
-                <DialogActions>
-                  <Button onClick={() => setIsFeedbackDialogOpen(false)}>
-                    {t('feedbackDialog.close')}
-                  </Button>
-
-                  <Button
-                    variant='contained'
-                    onClick={() => setIsFeedbackDialogOpen(false)}
-                  >
-                    {t('feedbackDialog.submit')}
-                  </Button>
-                </DialogActions>
-              </Dialog>
             </Box>
             {isQuestionFormAvailable ? (
               isQuestionFormExpanded ? (
