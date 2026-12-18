@@ -1,5 +1,6 @@
 import {
   mergeUserPreferencesToAttributes,
+  shouldShowConsentModal,
   userPreferencesFromAttributes,
 } from '../../helpers/userPreferences.helpers';
 import { DevPortalUser, UserPreferences } from '@/lib/auth/user/types';
@@ -9,6 +10,54 @@ const existingSlugs = ['webinar-1', 'webinar-2'];
 const userPreferences: UserPreferences = {
   subscribedWebinarSlugs: existingSlugs,
 };
+
+describe('shouldShowConsentModal', () => {
+  const dismissed = {
+    ...userPreferences,
+    consentModalDismissedAt: Date.parse('2026-12-01T10:00:00Z'),
+  };
+  const nextEligibleTime = Date.parse('2026-12-08T10:00:00Z');
+
+  beforeEach(() => {
+    jest.spyOn(Date, 'now').mockReturnValue(nextEligibleTime);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('shows the modal before the first dismissal', () => {
+    expect(shouldShowConsentModal(userPreferences, false)).toBe(true);
+  });
+
+  it('keeps the modal hidden one millisecond before seven days', () => {
+    jest.mocked(Date.now).mockReturnValue(nextEligibleTime - 1);
+    expect(shouldShowConsentModal(dismissed, false)).toBe(false);
+  });
+
+  it('shows the modal in a new session exactly seven days later', () => {
+    expect(shouldShowConsentModal(dismissed, false)).toBe(true);
+  });
+
+  it('restarts the seven-day interval after another dismissal', () => {
+    const dismissedAgain = {
+      ...dismissed,
+      consentModalDismissedAt: nextEligibleTime,
+    };
+    jest.mocked(Date.now).mockReturnValue(Date.parse('2026-12-09T10:00:00Z'));
+    expect(shouldShowConsentModal(dismissedAgain, false)).toBe(false);
+    expect(shouldShowConsentModal(dismissed, false)).toBe(true);
+  });
+
+  it('respects a dismissal in the current session even after seven days', () => {
+    expect(shouldShowConsentModal(dismissed, true)).toBe(false);
+  });
+
+  it('respects permanent dismissal in a new session after seven days', () => {
+    const optedOut = { ...dismissed, consentModalDoNotShowAgain: true };
+    expect(shouldShowConsentModal(optedOut, false)).toBe(false);
+  });
+});
 
 const attributesWithoutUserPreferences: DevPortalUser['attributes'] = {
   email: 'user@mail.com',

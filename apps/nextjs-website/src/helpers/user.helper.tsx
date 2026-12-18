@@ -91,7 +91,7 @@ const useUserState = () => {
   }, []);
 
   const setUserAttributes = async (
-    attributes: DevPortalUser['attributes'],
+    attributes: Partial<DevPortalUser['attributes']>,
     onSuccess?: () => null,
     onFail?: () => null
   ) => {
