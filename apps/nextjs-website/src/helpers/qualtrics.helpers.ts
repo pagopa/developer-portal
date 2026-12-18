@@ -1,4 +1,6 @@
 interface QualtricsWindow extends Window {
+  // eslint-disable-next-line functional/prefer-readonly-type
+  qualtricsEmbeddedData?: Record<string, string>;
   readonly QSI?: {
     readonly API?: {
       // eslint-disable-next-line functional/no-return-void
@@ -7,7 +9,6 @@ interface QualtricsWindow extends Window {
       readonly run: (options?: {
         readonly jsExpressionValues: {
           readonly WebinarCompleted: boolean;
-          readonly WebinarIsLive: boolean;
         };
         // eslint-disable-next-line functional/no-return-void
       }) => void;
@@ -16,11 +17,18 @@ interface QualtricsWindow extends Window {
 }
 
 export const triggerWebinarCompleted = async (isLive: boolean) => {
-  const api = (window as QualtricsWindow).QSI?.API;
+  const qualtricsWindow = window as QualtricsWindow;
+  const api = qualtricsWindow.QSI?.API;
 
   if (!api) {
     return;
   }
+
+  // eslint-disable-next-line functional/immutable-data, functional/no-expression-statements
+  qualtricsWindow.qualtricsEmbeddedData = {
+    ...qualtricsWindow.qualtricsEmbeddedData,
+    WebinarFormat: isLive ? 'Live' : 'On-Demand',
+  };
 
   // eslint-disable-next-line functional/no-expression-statements
   api.unload();
@@ -30,7 +38,6 @@ export const triggerWebinarCompleted = async (isLive: boolean) => {
   api.run({
     jsExpressionValues: {
       WebinarCompleted: true,
-      WebinarIsLive: isLive,
     },
   });
 };
