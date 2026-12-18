@@ -23,9 +23,15 @@
     "title": "Profilo",
     "agreements": {
       "consentUpdateModal": {
-        "title": "Consensi e privacy",
-        "description": "Aggiorna le tue preferenze",
-        "close": "Chiudi",
+        "title": "Aggiorna i tuoi consensi",
+        "description": "Rivedi e aggiorna i consensi relativi alla tua <strong>esperienza con i servizi e i webinar PagoPA</strong>.",
+        "profileHint": "Puoi modificare le tue scelte quando vuoi dal tuo profilo.",
+        "surveyTitle": "Inviti ai sondaggi",
+        "surveyDescription": "Ricevi questionari occasionali per aiutarci a migliorare prodotti e servizi di PagoPA.",
+        "webinarTitle": "Attestati di partecipazione",
+        "webinarDescription": "Registra la tua presenza ai webinar per ottenere l'attestato di partecipazione.",
+        "save": "Acconsenti e salva",
+        "continueWithoutUpdating": "Continua senza aggiornare",
         "doNotShowAgain": "Non mostrare più",
         "error": "Si è verificato un errore durante il salvataggio delle preferenze. Riprova."
       },

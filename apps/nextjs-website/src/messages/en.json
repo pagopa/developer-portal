@@ -23,9 +23,15 @@
     "title": "Profile",
     "agreements": {
       "consentUpdateModal": {
-        "title": "Consents and privacy",
-        "description": "Update your preferences",
-        "close": "Close",
+        "title": "Update your consent settings",
+        "description": "Review and update your consent for <strong>PagoPA services and webinars</strong>.",
+        "profileHint": "You can change your choices at any time in your profile.",
+        "surveyTitle": "Survey invitations",
+        "surveyDescription": "Receive occasional surveys to help us improve PagoPA products and services.",
+        "webinarTitle": "Attendance certificates",
+        "webinarDescription": "Record your webinar attendance to receive a certificate.",
+        "save": "Agree and save",
+        "continueWithoutUpdating": "Continue without updating",
         "doNotShowAgain": "Don't show again",
         "error": "An error occurred while saving your preferences. Please try again."
       },
