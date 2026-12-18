@@ -21,7 +21,6 @@ import {
   useMediaQuery,
   Theme,
 } from '@mui/material';
-import { useUser } from '@/helpers/user.helper';
 
 type MobileProfileMenuProps = {
   locale: string;
@@ -34,11 +33,9 @@ const MobileProfileMenu = ({
 }: MobileProfileMenuProps) => {
   const { palette } = useTheme();
   const t = useTranslations('profile');
-  const { canUseWebinarFeatures } = useUser();
 
   const visibleMenuItems = browserEnv.config.profileMenuItems.filter(
-    ({ href }) =>
-      !href.includes('/profile/certificate-list') || canUseWebinarFeatures
+    ({ href }) => !href.includes('/profile/certificate-list')
   );
   const isDesktop = useMediaQuery((theme: Theme) => theme.breakpoints.up('lg'));
 
