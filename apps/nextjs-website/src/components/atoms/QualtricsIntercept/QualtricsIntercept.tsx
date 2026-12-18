@@ -30,7 +30,7 @@ const QualtricsIntercept = ({ webinars }: QualtricsInterceptProps) => {
       src: 'https://zn1dbdheb2vgg54ei-pagopa.siteintercept.qualtrics.com/SIE/?Q_ZID=ZN_1dbDHeb2VGg54EI',
     });
 
-    if (user && user.attributes['custom:survey_accepted']) {
+    if (user && user.attributes['custom:survey_accepted'] === 'true') {
       // eslint-disable-next-line functional/immutable-data
       (window as QualtricsWindow).qualtricsEmbeddedData = {
         FirstName: user.attributes.given_name,
@@ -81,6 +81,28 @@ const QualtricsIntercept = ({ webinars }: QualtricsInterceptProps) => {
           document.body.appendChild(script);
         }
       } else {
+        const webinarPath = pathname.match(/^\/(it|en)\/webinars\/([^/]+)\/?$/);
+
+        if (webinarPath) {
+          const locale = webinarPath[1] === 'en' ? 'en' : 'it';
+          const webinarSlug = webinarPath[2];
+
+          const currentWebinar = webinars[locale].find(
+            (webinar) => webinar.slug === webinarSlug
+          );
+
+          if (currentWebinar) {
+            // eslint-disable-next-line functional/immutable-data
+            (window as QualtricsWindow).qualtricsEmbeddedData = {
+              ...(window as QualtricsWindow).qualtricsEmbeddedData,
+              WebinarName: currentWebinar.title,
+              ...(currentWebinar.tag && {
+                WebinarType: currentWebinar.tag.name,
+              }),
+            };
+          }
+        }
+
         document.body.appendChild(script);
       }
     }
@@ -92,7 +114,7 @@ const QualtricsIntercept = ({ webinars }: QualtricsInterceptProps) => {
       // eslint-disable-next-line functional/immutable-data
       delete (window as QualtricsWindow).qualtricsEmbeddedData;
     };
-  }, [user, pathname, webinarCertificates]);
+  }, [user, pathname, webinarCertificates, webinars]);
 
   return <div id='ZN_1dbDHeb2VGg54EI' />;
 };

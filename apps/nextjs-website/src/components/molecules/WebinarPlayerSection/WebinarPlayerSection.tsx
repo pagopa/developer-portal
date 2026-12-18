@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 import { WebinarQuestionsForm } from '@/components/organisms/WebinarQuestionsForm/WebinarQuestionsForm';
 import { WebinarState } from '@/helpers/webinar.helpers';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ForumIcon from '@mui/icons-material/Forum';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
@@ -18,6 +18,8 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import VideoJsPlayer from '@/components/atoms/VideoJsPlayer/VideoJsPlayer';
 import Image from 'next/image';
+import { useUser } from '@/helpers/user.helper';
+import { triggerWebinarCompleted } from '@/helpers/qualtrics.helpers';
 
 type WebinarPlayerSectionProps = {
   webinar: Webinar;
@@ -39,6 +41,8 @@ const WebinarPlayerSection = ({
   setIsVideoPlaying,
 }: WebinarPlayerSectionProps) => {
   const searchParams = useSearchParams();
+  const { user } = useUser();
+  const wasLive = useRef(false);
   const chapterParam = searchParams.get('chapter');
   const t = useTranslations('webinar');
   const { palette } = useTheme();
@@ -128,7 +132,24 @@ const WebinarPlayerSection = ({
                 startAtChapterSlug={chapterParam || undefined}
                 chapters={webinar.chapters}
                 webvttContent={webinar.webvttContent}
-                setIsVideoPlaying={setIsVideoPlaying}
+                setIsVideoPlaying={(isPlaying) => {
+                  if (isPlaying && webinarState === WebinarState.live) {
+                    // eslint-disable-next-line functional/immutable-data
+                    wasLive.current = true;
+                  }
+
+                  setIsVideoPlaying?.(isPlaying);
+                }}
+                onVideoEnded={() => {
+                  if (user?.attributes['custom:survey_accepted'] === 'true') {
+                    triggerWebinarCompleted(wasLive.current).catch(
+                      console.error
+                    );
+                  }
+
+                  // eslint-disable-next-line functional/immutable-data
+                  wasLive.current = false;
+                }}
               />
             </Box>
             {isQuestionFormAvailable ? (
