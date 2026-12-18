@@ -17,7 +17,6 @@ import type { Tag } from '@/lib/tags/types';
 import { browserEnv } from '@/browserConfig';
 import CertificateBanner from '@/components/molecules/CertificateBanner/CertificateBanner';
 import EContainer from '@/editorialComponents/EContainer/EContainer';
-import { useUser } from '@/helpers/user.helper';
 
 const { baseUrl, SITE_HEADER_HEIGHT } = browserEnv.config;
 
@@ -36,7 +35,6 @@ const WebinarsTemplateContent = ({
 }: WebinarsTemplateProps) => {
   const t = useTranslations();
   const { palette } = useTheme();
-  const { canUseWebinarFeatures } = useUser();
   const [futureWebinars, setFutureWebinars] = useState<readonly Webinar[]>([]);
   const [pastWebinars, setPastWebinars] = useState<readonly Webinar[]>([]);
 
@@ -98,14 +96,12 @@ const WebinarsTemplateContent = ({
       {futureWebinars && (
         <FutureWebinarsShowcase webinars={[...futureWebinars]} />
       )}
-      {canUseWebinarFeatures && (
-        <EContainer containerSx={{ marginY: '64px' }}>
-          <CertificateBanner
-            imagePath={'/images/certificato-di-partecipazione-webinar.png'}
-            isInListPage={true}
-          />
-        </EContainer>
-      )}
+      <EContainer containerSx={{ marginY: '64px' }}>
+        <CertificateBanner
+          imagePath={'/images/certificato-di-partecipazione-webinar.png'}
+          isInListPage={true}
+        />
+      </EContainer>
       {pastWebinars.length > 0 && (
         <FilteredGridLayout
           items={mappedWebinars}

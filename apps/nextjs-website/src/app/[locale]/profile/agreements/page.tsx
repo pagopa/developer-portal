@@ -30,7 +30,7 @@ type SubscribeField = 'mailinglist' | 'survey' | 'webinar';
 
 const Agreements = () => {
   const t = useTranslations();
-  const { user, loading, setUserAttributes, canUseWebinarFeatures } = useUser();
+  const { user, loading, setUserAttributes } = useUser();
   const locale = useParams<{ locale: string }>().locale;
 
   const { palette } = useTheme();
@@ -190,19 +190,17 @@ const Agreements = () => {
           unsubscribeLabel={t('profile.agreements.survey.unsubscribe')}
         ></AgreementItem>
         <Box sx={{ marginY: '32px' }} />
-        {canUseWebinarFeatures && (
-          <AgreementItem
-            title={t('profile.agreements.webinar.title')}
-            description={t('profile.agreements.webinar.description')}
-            subscribed={hasAcceptedWebinarSubscription}
-            loading={loading}
-            disabled={isSubscriptionButtonDisabled}
-            onSubscribe={() => handleSubscribe('webinar')}
-            onUnsubscribe={() => handleUnsubscribe('webinar')}
-            subscribeLabel={t('profile.agreements.webinar.subscribe')}
-            unsubscribeLabel={t('profile.agreements.webinar.unsubscribe')}
-          ></AgreementItem>
-        )}
+        <AgreementItem
+          title={t('profile.agreements.webinar.title')}
+          description={t('profile.agreements.webinar.description')}
+          subscribed={hasAcceptedWebinarSubscription}
+          loading={loading}
+          disabled={isSubscriptionButtonDisabled}
+          onSubscribe={() => handleSubscribe('webinar')}
+          onUnsubscribe={() => handleUnsubscribe('webinar')}
+          subscribeLabel={t('profile.agreements.webinar.subscribe')}
+          unsubscribeLabel={t('profile.agreements.webinar.unsubscribe')}
+        />
         <Divider sx={{ marginY: '32px' }} />
         <Typography
           variant='h6'

@@ -25,8 +25,7 @@ import ConfirmationModal from '@/components/atoms/ConfirmationModal/Confirmation
 import { setCookie, deleteCookie, getCookie } from 'cookies-next/client';
 import CertificateBanner from '@/components/molecules/CertificateBanner/CertificateBanner';
 
-const { isWebinarHeartbeatEnabled, snackbarAutoHideDurationMs } =
-  browserEnv.config;
+const { snackbarAutoHideDurationMs } = browserEnv.config;
 
 type WebinarDetailTemplateProps = {
   webinar: Webinar;
@@ -37,7 +36,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
   const { locale } = useParams<{ locale: string }>();
   const { palette } = useTheme();
   const [error, setError] = useState<string | null>(null);
-  const { user, setUserAttributes, canUseWebinarFeatures } = useUser();
+  const { user, setUserAttributes } = useUser();
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [showSubscribePopup, setShowSubscribePopup] = useState(false);
   const {
@@ -55,7 +54,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
     user?.attributes['custom:webinar_accepted'] === 'true';
 
   useEffect(() => {
-    if (!canUseWebinarFeatures || !isWebinarHeartbeatEnabled || !user) {
+    if (!user) {
       setShowSubscribePopup(false);
       return;
     }
@@ -69,12 +68,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
     else if (hasAcceptedWebinarMonitoringSubscription) {
       setShowSubscribePopup(false);
     }
-  }, [
-    isSubscribed,
-    hasAcceptedWebinarMonitoringSubscription,
-    user,
-    canUseWebinarFeatures,
-  ]);
+  }, [isSubscribed, hasAcceptedWebinarMonitoringSubscription, user]);
   useEffect(() => {
     if (webinar) {
       setWebinar(webinar);
@@ -137,60 +131,57 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
           backgroundSize: 'cover',
         }}
       >
-        {canUseWebinarFeatures && isWebinarHeartbeatEnabled && (
-          <ConfirmationModal
-            title={t('subscriptionPopup.title')}
-            text={
-              t.rich('subscriptionPopup.text', {
-                strong: (chunks) => <strong>{chunks}</strong>,
-                br: () => <br></br>,
-              }) as string
-            }
-            open={showSubscribePopup}
-            setOpen={() => null}
-            confirmCta={{
-              label: t('subscriptionPopup.confirmCta'),
-              onClick: () => {
-                if (!user) return null;
-                setUserAttributes(
-                  {
-                    ...user.attributes,
-                    'custom:webinar_accepted': `true`,
-                  },
-                  () => {
-                    setShowSubscribePopup(false);
-                    return null;
-                  },
-                  () => {
-                    setError(t('genericSubscriptionError'));
-                    return null;
-                  }
-                );
-                return null;
-              },
-            }}
-            cancelCta={{
-              label: t('subscriptionPopup.cancelCta'),
-              onClick: () => {
-                setShowSubscribePopup(false);
-                return null;
-              },
-            }}
-            checkboxLabel={t('subscriptionPopup.checkboxLabel')}
-            checked={false}
-            onCheckboxChange={(checked) => {
-              if (checked) {
-                setCookie('consent_monitoring_remember_choice', 'true', {
-                  maxAge: 60 * 60 * 24 * 365,
-                });
-              } else {
-                deleteCookie('consent_monitoring_remember_choice');
-              }
+        <ConfirmationModal
+          title={t('subscriptionPopup.title')}
+          text={
+            t.rich('subscriptionPopup.text', {
+              strong: (chunks) => <strong>{chunks}</strong>,
+              br: () => <br></br>,
+            }) as string
+          }
+          open={showSubscribePopup}
+          setOpen={() => null}
+          confirmCta={{
+            label: t('subscriptionPopup.confirmCta'),
+            onClick: () => {
+              if (!user) return null;
+              setUserAttributes(
+                {
+                  ...user.attributes,
+                  'custom:webinar_accepted': `true`,
+                },
+                () => {
+                  setShowSubscribePopup(false);
+                  return null;
+                },
+                () => {
+                  setError(t('genericSubscriptionError'));
+                  return null;
+                }
+              );
               return null;
-            }}
-          />
-        )}
-
+            },
+          }}
+          cancelCta={{
+            label: t('subscriptionPopup.cancelCta'),
+            onClick: () => {
+              setShowSubscribePopup(false);
+              return null;
+            },
+          }}
+          checkboxLabel={t('subscriptionPopup.checkboxLabel')}
+          checked={false}
+          onCheckboxChange={(checked) => {
+            if (checked) {
+              setCookie('consent_monitoring_remember_choice', 'true', {
+                maxAge: 60 * 60 * 24 * 365,
+              });
+            } else {
+              deleteCookie('consent_monitoring_remember_choice');
+            }
+            return null;
+          }}
+        />
         <EContainer>
           <ProductBreadcrumbs
             textColor={showHeaderImage ? 'white' : palette.text.primary}
@@ -229,9 +220,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
           )}
         </SummaryInformation>
       </Box>
-      {canUseWebinarFeatures &&
-        isWebinarHeartbeatEnabled &&
-        !hasAcceptedWebinarMonitoringSubscription &&
+      {!hasAcceptedWebinarMonitoringSubscription &&
         user &&
         isSubscribed &&
         webinarState !== WebinarState.unknown && (
@@ -268,14 +257,11 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
             setIsVideoPlaying={setIsVideoPlaying}
           ></WebinarPlayerSection>
         )}
-
-      {canUseWebinarFeatures && (
-        <EContainer containerSx={{ marginTop: '64px' }}>
-          <CertificateBanner
-            imagePath={'/images/certificato-di-partecipazione-webinar.png'}
-          />
-        </EContainer>
-      )}
+      <EContainer containerSx={{ marginTop: '64px' }}>
+        <CertificateBanner
+          imagePath={'/images/certificato-di-partecipazione-webinar.png'}
+        />
+      </EContainer>
       {webinar.subscribeCtaLabel && (
         <SubscribeCta label={webinar.subscribeCtaLabel}>
           {subscribeToWebinarButton}

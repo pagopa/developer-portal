@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.6.11
+
+### Patch Changes
+
+- 1441cf2: Allow disabling live webinar questions
+
 ## 17.6.10
 
 ### Patch Changes
