@@ -10,7 +10,6 @@ import React from 'react';
 import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
-import { notFound } from 'next/navigation';
 import { trackCertificateEvent } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
@@ -61,20 +60,11 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
   const t = useTranslations();
   const locale = useLocale();
 
-  const {
-    userFullName,
-    webinarCertificates,
-    webinarDataLoading,
-    canUseWebinarFeatures,
-    loading,
-  } = useUser();
+  const { userFullName, webinarCertificates, webinarDataLoading, loading } =
+    useUser();
 
   if (loading) {
     return <Spinner />;
-  }
-
-  if (!canUseWebinarFeatures) {
-    notFound();
   }
 
   if (webinarDataLoading) {

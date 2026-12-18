@@ -18,10 +18,6 @@ jest.mock('aws-amplify', () => ({
 
 jest.mock('next/navigation', () => ({ usePathname: jest.fn() }));
 
-jest.mock('@/browserConfig', () => ({
-  browserEnv: { config: { isWebinarsEnabled: false } },
-}));
-
 jest.mock('@/lib/webinarApi', () => ({
   getUserWebinarSubscriptions: jest.fn().mockResolvedValue([]),
   getUserWebinarCertificates: jest.fn().mockResolvedValue([]),
