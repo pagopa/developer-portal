@@ -20,10 +20,6 @@ const DesktopProfileMenu = ({
   const { palette } = useTheme();
   const t = useTranslations('profile');
 
-  const visibleMenuItems = browserEnv.config.profileMenuItems.filter(
-    ({ href }) => !href.includes('/profile/certificate-list')
-  );
-
   return (
     <Box
       sx={{
@@ -58,7 +54,7 @@ const DesktopProfileMenu = ({
             {userFullName}
           </Typography>
         </Box>
-        {visibleMenuItems.map(
+        {browserEnv.config.profileMenuItems.map(
           ({ label, href }: { label: string; href: string }, index: number) => {
             const isCurrent = currentPathname.startsWith(`/${locale}${href}`);
 
