@@ -1,5 +1,11 @@
 # infrastructure
 
+## 14.18.0
+
+### Minor Changes
+
+- 1b52274: Enforce TLS on the Langfuse ElastiCache cluster by setting transit encryption mode to required and enabling TLS on the Langfuse Redis clients
+
 ## 14.17.0
 
 ### Minor Changes
