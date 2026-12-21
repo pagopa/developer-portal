@@ -47,6 +47,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
     livePlayerReloadToken,
     isLiveStreamAvailable,
     setIsVideoPlaying,
+    isVideoPlaying,
   } = useWebinar();
   const showHeaderImage =
     webinarState === WebinarState.future && webinar.headerImage;
@@ -255,6 +256,7 @@ const WebinarDetailTemplate = ({ webinar }: WebinarDetailTemplateProps) => {
             isLiveStreamAvailable={isLiveStreamAvailable}
             isPlayerVisible={isPlayerVisible}
             setIsVideoPlaying={setIsVideoPlaying}
+            isVideoPlaying={isVideoPlaying}
           ></WebinarPlayerSection>
         )}
       <EContainer containerSx={{ marginTop: '64px' }}>

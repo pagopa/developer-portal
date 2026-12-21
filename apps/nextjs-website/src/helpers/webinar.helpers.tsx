@@ -233,5 +233,6 @@ export const useWebinar = () => {
     isLiveStreamAvailable,
     livePlayerReloadToken,
     setIsVideoPlaying,
+    isVideoPlaying,
   };
 };
