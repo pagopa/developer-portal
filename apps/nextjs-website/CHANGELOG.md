@@ -1,5 +1,12 @@
 # nextjs-website
 
+## 17.6.12
+
+### Patch Changes
+
+- 1068ded: Remove webinar feature flag checks
+- af1589c: Re-fetch webinar certificates list
+
 ## 17.6.11
 
 ### Patch Changes
