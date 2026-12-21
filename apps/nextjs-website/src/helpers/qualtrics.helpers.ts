@@ -5,9 +5,6 @@ interface QualtricsWindow extends Window {
   qualtricsEmbeddedData?: Record<string, string>;
   readonly QSI?: {
     readonly API?: {
-      // eslint-disable-next-line functional/no-return-void
-      readonly unload: () => void;
-      readonly load: () => PromiseLike<unknown>;
       readonly run: (options?: {
         readonly jsExpressionValues: {
           readonly WebinarCompleted: boolean;
@@ -18,10 +15,7 @@ interface QualtricsWindow extends Window {
   };
 }
 
-export const triggerWebinarCompleted = async (
-  webinar: Webinar,
-  isLive: boolean
-) => {
+export const triggerWebinarCompleted = (webinar: Webinar, isLive: boolean) => {
   const qualtricsWindow = window as QualtricsWindow;
   const api = qualtricsWindow.QSI?.API;
 

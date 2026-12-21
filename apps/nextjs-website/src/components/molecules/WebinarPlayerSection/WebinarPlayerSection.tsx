@@ -146,7 +146,7 @@ const WebinarPlayerSection = ({
                 setIsVideoPlaying={setIsVideoPlaying}
                 onVideoEnded={() => {
                   if (user?.attributes['custom:survey_accepted'] === 'true') {
-                    void triggerWebinarCompleted(webinar, wasLive.current);
+                    triggerWebinarCompleted(webinar, wasLive.current);
                   }
 
                   // eslint-disable-next-line functional/immutable-data
