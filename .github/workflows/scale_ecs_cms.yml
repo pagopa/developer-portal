@@ -1,0 +1,105 @@
+name: Scale ECS CMS
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target AWS environment'
+        type: choice
+        required: true
+        default: dev
+        options:
+          - dev
+          - uat
+          - prod
+      direction:
+        description: 'Add or remove tasks'
+        type: choice
+        required: true
+        default: out
+        options:
+          - out
+          - in
+      task_count:
+        description: 'Number of tasks to add or remove (minimum 1)'
+        type: number
+        required: true
+        default: 1
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: scale-cms-ecs-${{ inputs.environment }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  scale:
+    name: Scale ${{ inputs.direction }} CMS (${{ inputs.environment }})
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab
+
+      - name: Configure AWS Credentials
+        uses: ./.github/actions/configure-aws-credentials
+        with:
+          aws_region: ${{ env.AWS_REGION || 'eu-south-1' }}
+          role_to_assume: ${{ secrets.IAM_ROLE }}
+
+      - name: Scale ECS service
+        env:
+          DIRECTION: ${{ inputs.direction }}
+          TASK_COUNT: ${{ inputs.task_count }}
+          ECS_CLUSTER: cms-ecs-cluster
+          ECS_SERVICE: cms-ecs
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$TASK_COUNT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "task_count must be a positive integer." >&2
+            exit 1
+          fi
+
+          current_desired_count=$(aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].desiredCount' \
+            --output text)
+
+          if [[ "$current_desired_count" == "None" || ! "$current_desired_count" =~ ^[0-9]+$ ]]; then
+            echo "Could not find ECS service $ECS_SERVICE in cluster $ECS_CLUSTER." >&2
+            exit 1
+          fi
+
+          if [[ "$DIRECTION" == "out" ]]; then
+            desired_count=$((current_desired_count + TASK_COUNT))
+          else
+            desired_count=$((current_desired_count - TASK_COUNT))
+          fi
+
+          if (( desired_count < 1 )); then
+            echo "Scale-in rejected: desired count cannot be less than 1." >&2
+            echo "Current desired count: $current_desired_count; requested removal: $TASK_COUNT." >&2
+            exit 1
+          fi
+
+          echo "Scaling $ECS_SERVICE $DIRECTION from $current_desired_count to $desired_count tasks."
+
+          aws ecs update-service \
+            --cluster "$ECS_CLUSTER" \
+            --service "$ECS_SERVICE" \
+            --desired-count "$desired_count"
+
+          aws ecs wait services-stable \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE"
+
+          echo "ECS service is stable with desired count $desired_count."
