@@ -1,5 +1,11 @@
 # chatbot
 
+## 10.1.4
+
+### Patch Changes
+
+- 4b15cbe: Remediate the unpatched `orjson` vulnerability affecting the chatbot.
+
 ## 10.1.3
 
 ### Patch Changes

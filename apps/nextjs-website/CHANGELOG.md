@@ -1,5 +1,24 @@
 # nextjs-website
 
+## 17.6.12
+
+### Patch Changes
+
+- 1068ded: Remove webinar feature flag checks
+- af1589c: Re-fetch webinar certificates list
+
+## 17.6.11
+
+### Patch Changes
+
+- 1441cf2: Allow disabling live webinar questions
+
+## 17.6.10
+
+### Patch Changes
+
+- c9173b5: Fix inline code styling in webinar answers
+
 ## 17.6.9
 
 ### Patch Changes

@@ -34,7 +34,8 @@ resource "aws_api_gateway_base_path_mapping" "path_mapping" {
 resource "aws_api_gateway_domain_name" "domain_name" {
   domain_name              = "api.${var.dns_chatbot_hosted_zone.name}"
   regional_certificate_arn = module.ssl_certificate.acm_certificate_arn
-  security_policy          = "TLS_1_2"
+  security_policy          = "SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09"
+  endpoint_access_mode     = "BASIC"
 
   endpoint_configuration {
     types = ["REGIONAL"]
