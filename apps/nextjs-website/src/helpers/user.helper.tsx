@@ -18,10 +18,8 @@ import {
   useContext,
 } from 'react';
 import type { CertificateResponse } from '@/lib/webinars/webinarCertificates';
-import { browserEnv } from '@/browserConfig';
 import { usePathname } from 'next/navigation';
 import { shouldRedirectAfterLogout } from '@/helpers/navigation.helpers';
-const { isWebinarsEnabled } = browserEnv.config;
 
 type UserContextValue = ReturnType<typeof useUserState>;
 
@@ -172,11 +170,6 @@ const useUserState = () => {
 
   const email = user?.attributes?.email?.toLowerCase() ?? '';
 
-  const isInternalUser =
-    email.endsWith('@pagopa.it') || email.endsWith('@dgsspa.com');
-
-  const canUseWebinarFeatures = isWebinarsEnabled || isInternalUser;
-
   const userFullName =
     (user &&
       [user.attributes['given_name'], user.attributes['family_name']].join(
@@ -196,7 +189,6 @@ const useUserState = () => {
     reloadWebinarCertificates,
     isUserLoggedIn,
     userFullName,
-    canUseWebinarFeatures,
     isLoggingOut,
     setIsLoggingOut,
   };

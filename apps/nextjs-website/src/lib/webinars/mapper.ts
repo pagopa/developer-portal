@@ -70,6 +70,7 @@ export const mapWebinarProps = (
       playerCoverImageUrl: strapiWebinar.playerCoverImage?.url,
       subscribeCtaLabel: strapiWebinar.subscribeParagraphLabel,
       videoOnDemandStartAt: strapiWebinar.videoOnDemandStartAt,
+      disableQuestions: strapiWebinar.disableQuestions ?? false,
       imagePath: strapiWebinar.coverImage.url,
       seo: strapiWebinar.seo,
       tag: strapiWebinar.webinarCategory,

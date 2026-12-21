@@ -10,7 +10,6 @@ import React, { useEffect } from 'react';
 import { useUser } from '@/helpers/user.helper';
 import { Webinar } from '@/lib/webinars/types';
 import Spinner from '@/components/atoms/Spinner/Spinner';
-import { notFound } from 'next/navigation';
 import { trackCertificateEvent } from '@/components/atoms/Mixpanel/TrackCertificateDownload';
 
 export type CertificatesListProps = {
@@ -65,23 +64,16 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
     userFullName,
     webinarCertificates,
     webinarDataLoading,
-    canUseWebinarFeatures,
     reloadWebinarCertificates,
     loading,
   } = useUser();
 
   useEffect(() => {
-    if (canUseWebinarFeatures) {
-      reloadWebinarCertificates();
-    }
-  }, [canUseWebinarFeatures]);
+    reloadWebinarCertificates();
+  }, []);
 
   if (loading) {
     return <Spinner />;
-  }
-
-  if (!canUseWebinarFeatures) {
-    notFound();
   }
 
   if (webinarDataLoading) {
