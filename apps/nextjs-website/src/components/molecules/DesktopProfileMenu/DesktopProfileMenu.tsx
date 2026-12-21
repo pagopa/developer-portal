@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 import { browserEnv } from '@/browserConfig';
 import Link from 'next/link';
-import { useUser } from '@/helpers/user.helper';
 
 type DesktopProfileMenuProps = {
   locale: string;
@@ -20,13 +19,6 @@ const DesktopProfileMenu = ({
 }: DesktopProfileMenuProps) => {
   const { palette } = useTheme();
   const t = useTranslations('profile');
-
-  const { canUseWebinarFeatures } = useUser();
-
-  const visibleMenuItems = browserEnv.config.profileMenuItems.filter(
-    ({ href }) =>
-      !href.includes('/profile/certificate-list') || canUseWebinarFeatures
-  );
 
   return (
     <Box
@@ -62,7 +54,7 @@ const DesktopProfileMenu = ({
             {userFullName}
           </Typography>
         </Box>
-        {visibleMenuItems.map(
+        {browserEnv.config.profileMenuItems.map(
           ({ label, href }: { label: string; href: string }, index: number) => {
             const isCurrent = currentPathname.startsWith(`/${locale}${href}`);
 
