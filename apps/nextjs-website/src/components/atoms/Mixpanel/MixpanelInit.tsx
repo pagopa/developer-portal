@@ -33,9 +33,7 @@ const MixpanelInit = (config: MixpanelConfig) => {
         batch_requests: false,
         track_pageview: 'full-url', // Consider any URL change (including query params and hash) as a page change
       });
-      if ('enable' in mixpanel && typeof mixpanel.enable === 'function') {
-        mixpanel.enable();
-      }
+      mixpanel.enable();
     };
 
     const otWindow = window as unknown as OTWindow;

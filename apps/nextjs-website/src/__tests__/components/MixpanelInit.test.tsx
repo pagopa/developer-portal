@@ -16,7 +16,7 @@ jest.mock('@/components/atoms/Mixpanel/ConsentCheck', () => ({
 
 jest.mock('mixpanel-browser', () => ({
   __esModule: true,
-  default: { init: jest.fn(), track: jest.fn() },
+  default: { init: jest.fn(), enable: jest.fn(), track: jest.fn() },
 }));
 
 describe('outbound link tracking', () => {
