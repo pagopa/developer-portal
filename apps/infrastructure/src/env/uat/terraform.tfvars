@@ -41,6 +41,7 @@ create_chatbot            = true
 ac_integration_is_enabled = false
 docs_redirect_is_enabled  = false
 website_is_standalone     = true
+enable_regional_waf       = false
 
 chatbot_models = {
   provider      = "google"

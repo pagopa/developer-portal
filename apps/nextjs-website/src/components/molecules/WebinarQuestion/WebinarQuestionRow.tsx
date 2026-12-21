@@ -102,6 +102,7 @@ export default function WebinarQuestionRow({
             <IconButton
               onClick={() => onHide(!isHidden)}
               sx={{ color: tcColor }}
+              aria-label={t(!isHidden ? 'hide' : 'show')}
             >
               {!isHidden ? <VisibilityOffIcon /> : <Visibility />}
             </IconButton>
@@ -111,6 +112,7 @@ export default function WebinarQuestionRow({
             <IconButton
               onClick={() => onHighlight(!isHighlighted)}
               sx={{ color: tcColor }}
+              aria-label={t(!isHighlighted ? 'like' : 'removeLike')}
             >
               {!isHighlighted ? <ThumbUpAlt /> : <ThumbUpOffAlt />}
             </IconButton>

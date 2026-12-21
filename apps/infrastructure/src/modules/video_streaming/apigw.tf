@@ -5,6 +5,11 @@ resource "aws_api_gateway_rest_api" "webinar_metrics" {
   name        = "${var.project_name}-webinar-metrics-api"
   description = "REST API for webinar metrics"
 
+  # External clients can invoke this API through the default execute-api
+  # endpoint, so enforce the PFS and post-quantum TLS 1.2/1.3 policy.
+  security_policy      = "SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09"
+  endpoint_access_mode = "BASIC"
+
   endpoint_configuration {
     types = ["REGIONAL"]
   }

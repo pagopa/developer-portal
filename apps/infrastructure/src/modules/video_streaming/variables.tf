@@ -79,3 +79,9 @@ variable "webinar_certificate_min_watch_percentage" {
     error_message = "The webinar_certificate_min_watch_percentage must be greater than 0 and less than or equal to 1."
   }
 }
+
+variable "enable_waf" {
+  type        = bool
+  description = "Create the CloudFront WAF web ACL and attach it to the video distribution"
+  default     = false
+}

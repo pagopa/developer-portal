@@ -11,6 +11,9 @@ jobs:
   check_branch_up_to_date:
     name: Verify branch is up to date
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Checkout code

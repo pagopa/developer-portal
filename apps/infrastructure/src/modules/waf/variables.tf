@@ -1,5 +1,5 @@
 variable "alerting" {
-  description = "Optional SNS destination and per-minute CountedRequests alarm thresholds for a regional web ACL"
+  description = "Optional SNS destination and per-minute BlockedRequests alarm thresholds for a regional web ACL"
   type = object({
     topic_arn                  = string
     ip_rate_limit_threshold    = optional(number, 100)

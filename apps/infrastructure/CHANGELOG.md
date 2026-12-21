@@ -1,5 +1,50 @@
 # infrastructure
 
+## 14.17.0
+
+### Minor Changes
+
+- 9258971: Upgrade the Chatbot API Gateway custom domain and Webinar metrics REST API to the PFS post-quantum TLS 1.2/1.3 security policy `SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09`.
+- b64e9dd: Disable the DOS68K chatbot API in development and production environments.
+- 52fda00: Upgrade the CMS and Langfuse public ALB HTTPS listeners to the post-quantum TLS 1.2/1.3 security policy `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`.
+
+### Patch Changes
+
+- 792c895: Set the shared regional WAF's `SizeRestrictions_BODY` rule to count, allowing Strapi image uploads without blocking matching requests.
+
+## 14.16.1
+
+### Patch Changes
+
+- e873e6b: Increase Langfuse ClickHouse ECS task and container memory from 4 GB to 8 GB to fix out-of-memory kills (exit code 137)
+
+## 14.16.0
+
+### Minor Changes
+
+- 946e821: Enable blocking mode for all WAF rules in production and remove the WAFs from dev and uat
+- 6048d83: Disable the default execute-api endpoint on the chatbot and dos68k REST APIs, enforce TLS 1.2 on the webinar metrics REST API default endpoint (still used by external clients), and codify the TLS 1.2 policy on the chatbot custom domain.
+- 5201aa9: Update the infrastructure configuration for the `NEXT_PUBLIC_FF_QUALTRICS` feature flag.
+
+## 14.15.0
+
+### Minor Changes
+
+- 8a727a7: Restrict the docs.pagopa.it CloudFront distribution GitBook origin to HTTPS-only with TLSv1.2.
+- 5d6e235: Increase the webinar metrics Lambda CloudWatch log group retention from 14 to 30 days.
+
+## 14.14.0
+
+### Minor Changes
+
+- 7af3530: Restrict GitHub Actions token permissions to the minimum required by each workflow job.
+
+## 14.13.0
+
+### Minor Changes
+
+- 202193d: Add optional Regional WAF integration for the OpenNext website.
+
 ## 14.12.0
 
 ### Minor Changes

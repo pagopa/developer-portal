@@ -178,3 +178,9 @@ variable "hosted_zone_id" {
   type        = string
   description = "The Route53 hosted zone ID for custom domain"
 }
+
+variable "enable_waf" {
+  type        = bool
+  description = "Create the WAF web ACL and associate it with the chatbot API Gateway stage"
+  default     = false
+}

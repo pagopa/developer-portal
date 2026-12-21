@@ -13,7 +13,7 @@ data "archive_file" "webinar_metrics" {
 resource "aws_cloudwatch_log_group" "webinar_metrics_logs" {
   provider          = aws.eu-south-1
   name              = "/aws/lambda/${local.webinar_metrics_lambda_name}"
-  retention_in_days = 14
+  retention_in_days = 30
 }
 
 resource "aws_lambda_function" "webinar_metrics" {

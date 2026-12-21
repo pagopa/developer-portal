@@ -1,4 +1,10 @@
+moved {
+  from = module.video_waf
+  to   = module.video_waf[0]
+}
+
 module "video_waf" {
+  count  = var.enable_waf ? 1 : 0
   source = "../waf"
 
   providers = {

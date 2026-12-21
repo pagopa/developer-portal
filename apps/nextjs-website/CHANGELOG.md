@@ -1,5 +1,62 @@
 # nextjs-website
 
+## 17.6.12
+
+### Patch Changes
+
+- 1068ded: Remove webinar feature flag checks
+- af1589c: Re-fetch webinar certificates list
+
+## 17.6.11
+
+### Patch Changes
+
+- 1441cf2: Allow disabling live webinar questions
+
+## 17.6.10
+
+### Patch Changes
+
+- c9173b5: Fix inline code styling in webinar answers
+
+## 17.6.9
+
+### Patch Changes
+
+- ddfd4a4: Track successful webinar certificate generation
+
+## 17.6.8
+
+### Patch Changes
+
+- bffeada: Fix webinar question buttons accessibility
+
+## 17.6.7
+
+### Patch Changes
+
+- 2d18170: Update certificate list disclaimer
+- 9f85866: Track webinar certificate download
+
+## 17.6.6
+
+### Patch Changes
+
+- 869654f: Read the guide feedback survey URL from Strapi.
+- 869654f: Add a persistent, responsive feedback button to all product guide pages.
+
+## 17.6.5
+
+### Patch Changes
+
+- 9f04609: Add hreflang attributes to pages
+
+## 17.6.4
+
+### Patch Changes
+
+- c1adcf3: Show consent banner on on-demand webinars
+
 ## 17.6.3
 
 ### Patch Changes

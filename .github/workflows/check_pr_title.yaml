@@ -19,6 +19,9 @@ jobs:
     if: ${{ github.head_ref }} != 'changeset-release/main'
     name: Check PR title
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Checkout code
