@@ -50,7 +50,7 @@ const ConsentUpdateModal = () => {
     setIsOpen(shouldShowConsentModal(preferences, dismissedInCurrentSession));
   }, [user, loading]);
 
-  const handleAction = (action: 'save' | 'dismiss' | 'snooze') => {
+  const handleAction = (action: 'save' | 'dismiss') => {
     if (!user || isSaving) return;
     setHasError(false);
     const closeForSession = () => {
@@ -60,12 +60,11 @@ const ConsentUpdateModal = () => {
       );
       setIsOpen(false);
     };
-    if (action !== 'save') closeForSession();
+    if (action === 'dismiss') closeForSession();
     const preferences = userPreferencesFromAttributes(user.attributes);
     const updatedPreferences = {
       ...preferences,
-      consentModalDoNotShowAgain:
-        action === 'save' || (action === 'dismiss' && canDismissPermanently),
+      consentModalDoNotShowAgain: action === 'save' || canDismissPermanently,
       consentModalDismissedAt: Date.now(),
     };
     const serialized = serializeUserPreferences(updatedPreferences);
@@ -217,12 +216,7 @@ const ConsentUpdateModal = () => {
           >
             {t('save')}
           </Button>
-          <Button
-            disabled={isSaving}
-            onClick={() =>
-              handleAction(canDismissPermanently ? 'dismiss' : 'snooze')
-            }
-          >
+          <Button disabled={isSaving} onClick={() => handleAction('dismiss')}>
             {canDismissPermanently
               ? t('doNotShowAgain')
               : t('continueWithoutUpdating')}
