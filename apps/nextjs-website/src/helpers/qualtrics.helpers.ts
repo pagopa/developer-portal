@@ -41,10 +41,6 @@ export const triggerWebinarCompleted = async (
       WebinarFormat: isLive ? 'Live' : 'On-Demand',
     };
 
-    // // eslint-disable-next-line functional/no-expression-statements
-    // api.unload();
-    // // eslint-disable-next-line functional/no-expression-statements
-    // await api.load();
     // eslint-disable-next-line functional/no-expression-statements
     api.run({
       jsExpressionValues: {
