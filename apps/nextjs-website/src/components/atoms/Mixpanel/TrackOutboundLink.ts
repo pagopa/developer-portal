@@ -11,7 +11,7 @@ const trackOutboundLink = (url: string) => {
 
     // eslint-disable-next-line functional/no-expression-statements
     mixpanel.track(
-      'Outbound Link Clicked',
+      'external_link_clicked',
       { url: destination.origin + destination.pathname },
       { transport: 'sendBeacon' }
     );

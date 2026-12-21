@@ -58,23 +58,30 @@ const MixpanelInit = (config: MixpanelConfig) => {
   }, [config]);
 
   useEffect(() => {
-    if (!config.enableMixpanel || !config.token) {
-      return undefined;
+    if (!config || !config.enableMixpanel || !config.token) {
+      return;
     }
 
     const onClick = (event: MouseEvent) => {
-      if ((event.type === 'click' || event.button === 1) && hasConsent()) {
+      if (hasConsent()) {
         handleOutboundLinkClick(event);
       }
     };
 
+    // Handle links opened with the middle mouse button.
+    const onAuxClick = (event: MouseEvent) => {
+      if (event.button === 1) {
+        onClick(event);
+      }
+    };
+
     document.addEventListener('click', onClick, true);
-    document.addEventListener('auxclick', onClick, true);
+    document.addEventListener('auxclick', onAuxClick, true);
     return () => {
       document.removeEventListener('click', onClick, true);
-      document.removeEventListener('auxclick', onClick, true);
+      document.removeEventListener('auxclick', onAuxClick, true);
     };
-  }, [config.enableMixpanel, config.token]);
+  }, [config?.enableMixpanel, config?.token]);
 
   return null;
 };

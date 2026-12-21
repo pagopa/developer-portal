@@ -42,7 +42,7 @@ describe('outbound link tracking', () => {
     fireEvent(label, new MouseEvent('auxclick', { bubbles: true, button: 1 }));
     expect(mixpanel.track).toHaveBeenCalledTimes(1);
     expect(mixpanel.track).toHaveBeenCalledWith(
-      'Outbound Link Clicked',
+      'external_link_clicked',
       { url: 'https://example.org/guide' },
       { transport: 'sendBeacon' }
     );
@@ -71,7 +71,7 @@ describe('outbound link tracking', () => {
     fireEvent.click(card);
     expect(mixpanel.track).toHaveBeenCalledTimes(1);
     expect(mixpanel.track).toHaveBeenCalledWith(
-      'Outbound Link Clicked',
+      'external_link_clicked',
       { url: 'https://example.org/card' },
       { transport: 'sendBeacon' }
     );
