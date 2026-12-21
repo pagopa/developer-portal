@@ -2,6 +2,7 @@
 import mixpanel from 'mixpanel-browser';
 import { useEffect } from 'react';
 import { hasConsent, OTWindow } from './ConsentCheck';
+import { handleOutboundLinkClick } from './TrackOutboundLink';
 
 type MixpanelConfig = {
   token?: string;
@@ -32,6 +33,7 @@ const MixpanelInit = (config: MixpanelConfig) => {
         batch_requests: false,
         track_pageview: 'full-url', // Consider any URL change (including query params and hash) as a page change
       });
+      mixpanel.enable();
     };
 
     const otWindow = window as unknown as OTWindow;
@@ -52,6 +54,32 @@ const MixpanelInit = (config: MixpanelConfig) => {
       initMixpanel();
     }
   }, [config]);
+
+  useEffect(() => {
+    if (!config || !config.enableMixpanel || !config.token) {
+      return;
+    }
+
+    const onClick = (event: MouseEvent) => {
+      if (hasConsent()) {
+        handleOutboundLinkClick(event);
+      }
+    };
+
+    // Handle links opened with the middle mouse button.
+    const onAuxClick = (event: MouseEvent) => {
+      if (event.button === 1) {
+        onClick(event);
+      }
+    };
+
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onAuxClick, true);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('auxclick', onAuxClick, true);
+    };
+  }, [config?.enableMixpanel, config?.token]);
 
   return null;
 };
