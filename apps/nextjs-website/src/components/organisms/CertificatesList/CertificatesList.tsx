@@ -74,8 +74,6 @@ const CertificatesList = ({ webinars }: CertificatesListProps) => {
     if (canUseWebinarFeatures) {
       reloadWebinarCertificates();
     }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canUseWebinarFeatures]);
 
   if (loading) {
