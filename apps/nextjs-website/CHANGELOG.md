@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.7.0
+
+### Minor Changes
+
+- f4e5f02: Track outbound link clicks in Mixpanel.
+
 ## 17.6.12
 
 ### Patch Changes
