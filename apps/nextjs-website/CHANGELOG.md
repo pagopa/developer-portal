@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.7.1
+
+### Patch Changes
+
+- 1f837aa: Add webinar feedback dialog on video end
+
 ## 17.7.0
 
 ### Minor Changes
