@@ -21,9 +21,10 @@ module "lambda_resync" {
   runtime       = "nodejs22.x"
   architectures = ["x86_64"]
 
+  # Application code is deployed separately; this repository manages configuration only.
   handler                       = "index.resyncQueue"
-  source_path                   = "${path.module}/functions"
-  hash_extra                    = "resync" # Avoid concurrent writes to the sync function's archive.
+  create_package                = false
+  local_existing_package        = "builds/ffdd3c52e6ac83891948492cb2ed612efce6dd24e497d37a6bebb2ce9511a3cb.zip"
   ignore_source_code_hash       = true
   attach_cloudwatch_logs_policy = false
 
