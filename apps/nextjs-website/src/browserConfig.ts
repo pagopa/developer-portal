@@ -18,9 +18,6 @@ export const browserSettings = (env: typeof publicEnv) => {
     parseInt(`${env.NEXT_PUBLIC_CHAT_MAX_HISTORY_MESSAGES}`) || 10;
   // Array that defines the header level for which to show component in the in-page menu
   const headingLevelsToShowInMenu = [2, 3];
-  const isWebinarsEnabled = process.env.NEXT_PUBLIC_FF_WEBINARS === 'true';
-  const isWebinarHeartbeatEnabled =
-    env.NEXT_PUBLIC_WEBINAR_HEARTBEAT_ENABLED === 'true';
   const webinarHeartbeatIntervalInSeconds =
     parseInt(env.NEXT_PUBLIC_WEBINAR_HEARTBEAT_INTERVAL_IN_SECONDS || '60') ||
     60;
@@ -154,7 +151,6 @@ export const browserSettings = (env: typeof publicEnv) => {
     isFeedbackFormEnabled,
     chatMaxHistoryMessages,
     headingLevelsToShowInMenu,
-    isWebinarHeartbeatEnabled,
     webinarHeartbeatIntervalInSeconds,
     amplifyConfig,
     profileMenuItems,
@@ -186,7 +182,6 @@ export const browserSettings = (env: typeof publicEnv) => {
     qualtricsFeatureFlag,
     mixpanelToken,
     mixpanelApiHost,
-    isWebinarsEnabled,
     hideGuideFeedbackLink,
   };
 };

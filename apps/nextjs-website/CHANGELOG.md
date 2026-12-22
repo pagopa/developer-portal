@@ -1,5 +1,24 @@
 # nextjs-website
 
+## 17.7.0
+
+### Minor Changes
+
+- f4e5f02: Track outbound link clicks in Mixpanel.
+
+## 17.6.12
+
+### Patch Changes
+
+- 1068ded: Remove webinar feature flag checks
+- af1589c: Re-fetch webinar certificates list
+
+## 17.6.11
+
+### Patch Changes
+
+- 1441cf2: Allow disabling live webinar questions
+
 ## 17.6.10
 
 ### Patch Changes

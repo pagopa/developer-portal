@@ -1,5 +1,23 @@
 # infrastructure
 
+## 14.18.0
+
+### Minor Changes
+
+- 1b52274: Enforce TLS on the Langfuse ElastiCache cluster by setting transit encryption mode to required and enabling TLS on the Langfuse Redis clients
+
+## 14.17.0
+
+### Minor Changes
+
+- 9258971: Upgrade the Chatbot API Gateway custom domain and Webinar metrics REST API to the PFS post-quantum TLS 1.2/1.3 security policy `SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09`.
+- b64e9dd: Disable the DOS68K chatbot API in development and production environments.
+- 52fda00: Upgrade the CMS and Langfuse public ALB HTTPS listeners to the post-quantum TLS 1.2/1.3 security policy `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`.
+
+### Patch Changes
+
+- 792c895: Set the shared regional WAF's `SizeRestrictions_BODY` rule to count, allowing Strapi image uploads without blocking matching requests.
+
 ## 14.16.1
 
 ### Patch Changes
