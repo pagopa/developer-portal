@@ -30,7 +30,7 @@ const QualtricsIntercept = ({ webinars }: QualtricsInterceptProps) => {
       src: 'https://zn1dbdheb2vgg54ei-pagopa.siteintercept.qualtrics.com/SIE/?Q_ZID=ZN_1dbDHeb2VGg54EI',
     });
 
-    if (user && user.attributes['custom:survey_accepted']) {
+    if (user && user.attributes['custom:survey_accepted'] === 'true') {
       // eslint-disable-next-line functional/immutable-data
       (window as QualtricsWindow).qualtricsEmbeddedData = {
         FirstName: user.attributes.given_name,
@@ -92,7 +92,7 @@ const QualtricsIntercept = ({ webinars }: QualtricsInterceptProps) => {
       // eslint-disable-next-line functional/immutable-data
       delete (window as QualtricsWindow).qualtricsEmbeddedData;
     };
-  }, [user, pathname, webinarCertificates]);
+  }, [user, pathname, webinarCertificates, webinars]);
 
   return <div id='ZN_1dbDHeb2VGg54EI' />;
 };

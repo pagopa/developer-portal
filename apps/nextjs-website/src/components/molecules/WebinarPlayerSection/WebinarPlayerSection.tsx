@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 import { WebinarQuestionsForm } from '@/components/organisms/WebinarQuestionsForm/WebinarQuestionsForm';
 import { WebinarState } from '@/helpers/webinar.helpers';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ForumIcon from '@mui/icons-material/Forum';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
@@ -18,6 +18,8 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import VideoJsPlayer from '@/components/atoms/VideoJsPlayer/VideoJsPlayer';
 import Image from 'next/image';
+import { useUser } from '@/helpers/user.helper';
+import { triggerWebinarCompleted } from '@/helpers/qualtrics.helpers';
 
 type WebinarPlayerSectionProps = {
   webinar: Webinar;
@@ -28,7 +30,9 @@ type WebinarPlayerSectionProps = {
   isPlayerVisible?: boolean;
   // eslint-disable-next-line functional/no-return-void
   setIsVideoPlaying?: (isPlaying: boolean) => void;
+  isVideoPlaying: boolean;
 };
+
 const WebinarPlayerSection = ({
   webinar,
   webinarState,
@@ -37,8 +41,19 @@ const WebinarPlayerSection = ({
   reloadPlayerToken = 0,
   isPlayerVisible = true,
   setIsVideoPlaying,
+  isVideoPlaying,
 }: WebinarPlayerSectionProps) => {
   const searchParams = useSearchParams();
+  const { user } = useUser();
+  const wasLive = useRef(false);
+
+  useEffect(() => {
+    if (isVideoPlaying && webinarState === WebinarState.live) {
+      // eslint-disable-next-line functional/immutable-data
+      wasLive.current = true;
+    }
+  }, [isVideoPlaying, webinarState]);
+
   const chapterParam = searchParams.get('chapter');
   const t = useTranslations('webinar');
   const { palette } = useTheme();
@@ -129,6 +144,14 @@ const WebinarPlayerSection = ({
                 chapters={webinar.chapters}
                 webvttContent={webinar.webvttContent}
                 setIsVideoPlaying={setIsVideoPlaying}
+                onVideoEnded={() => {
+                  if (user?.attributes['custom:survey_accepted'] === 'true') {
+                    triggerWebinarCompleted(webinar, wasLive.current);
+                  }
+
+                  // eslint-disable-next-line functional/immutable-data
+                  wasLive.current = false;
+                }}
               />
             </Box>
             {isQuestionFormAvailable ? (
