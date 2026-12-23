@@ -1,6 +1,6 @@
 # Lambda Function for SQS FIFO
 module "lambda_sync" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "${local.prefix}-sync-lambda"
   description   = "Lambda function that syncs Active Campaign"
@@ -20,10 +20,12 @@ module "lambda_sync" {
   runtime       = "nodejs22.x"
   architectures = ["x86_64"]
 
-  handler                                 = "index.sqsQueue"
-  source_path                             = "${path.module}/functions"
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
+  # Application code is deployed separately; this repository manages configuration only.
+  handler                       = "index.sqsQueue"
+  create_package                = false
+  local_existing_package        = "builds/ffdd3c52e6ac83891948492cb2ed612efce6dd24e497d37a6bebb2ce9511a3cb.zip"
+  ignore_source_code_hash       = true
+  attach_cloudwatch_logs_policy = false
 
   timeout                = 30
   memory_size            = 256
@@ -36,13 +38,6 @@ module "lambda_sync" {
       scaling_config = {
         maximum_concurrency = 2
       }
-    }
-  }
-
-  allowed_triggers = {
-    sqs = {
-      principal  = "sqs.amazonaws.com"
-      source_arn = aws_sqs_queue.fifo_queue.arn
     }
   }
 

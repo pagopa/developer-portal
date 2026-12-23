@@ -17,8 +17,9 @@
 |------|--------|---------|
 | <a name="module_active_campaign_api_key"></a> [active\_campaign\_api\_key](#module\_active\_campaign\_api\_key) | git::https://github.com/terraform-aws-modules/terraform-aws-ssm-parameter.git | 77d2c139784197febbc8f8e18a33d23eb4736879 |
 | <a name="module_active_campaign_base_url"></a> [active\_campaign\_base\_url](#module\_active\_campaign\_base\_url) | git::https://github.com/terraform-aws-modules/terraform-aws-ssm-parameter.git | 77d2c139784197febbc8f8e18a33d23eb4736879 |
-| <a name="module_lambda_resync"></a> [lambda\_resync](#module\_lambda\_resync) | git::github.com/terraform-aws-modules/terraform-aws-lambda.git | 9633abb6b6d275d3a28604dbfa755098470420d4 |
-| <a name="module_lambda_sync"></a> [lambda\_sync](#module\_lambda\_sync) | git::github.com/terraform-aws-modules/terraform-aws-lambda.git | 9633abb6b6d275d3a28604dbfa755098470420d4 |
+| <a name="module_lambda_access"></a> [lambda\_access](#module\_lambda\_access) | ../lambda_access | n/a |
+| <a name="module_lambda_resync"></a> [lambda\_resync](#module\_lambda\_resync) | git::github.com/terraform-aws-modules/terraform-aws-lambda.git | a3aef1392880f02f6b52bbd553c4d12f565541db |
+| <a name="module_lambda_sync"></a> [lambda\_sync](#module\_lambda\_sync) | git::github.com/terraform-aws-modules/terraform-aws-lambda.git | a3aef1392880f02f6b52bbd553c4d12f565541db |
 
 ## Resources
 

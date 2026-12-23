@@ -1,5 +1,5 @@
 module "dynamodb_chatbot_queries" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=715399dbe24f6443820bf5de80f6100b35d56355" # v4.0.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=0be573f36fa436cc2953a2615eba89239c033e6c" # v5.5.3
 
   billing_mode                   = "PAY_PER_REQUEST"
   deletion_protection_enabled    = true
@@ -52,7 +52,7 @@ module "dynamodb_chatbot_queries" {
 }
 
 module "dynamodb_chatbot_sessions" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=715399dbe24f6443820bf5de80f6100b35d56355" # v4.0.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=0be573f36fa436cc2953a2615eba89239c033e6c" # v5.5.3
 
   billing_mode                   = "PAY_PER_REQUEST"
   deletion_protection_enabled    = true
@@ -93,7 +93,7 @@ module "dynamodb_chatbot_sessions" {
 }
 
 module "dynamodb_chatbot_salts" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=715399dbe24f6443820bf5de80f6100b35d56355" # v4.0.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git?ref=0be573f36fa436cc2953a2615eba89239c033e6c" # v5.5.3
 
   billing_mode                   = "PAY_PER_REQUEST"
   deletion_protection_enabled    = true

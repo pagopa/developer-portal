@@ -16,7 +16,7 @@ locals {
 }
 
 module "cognito_custom_message_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "cognito_custom_message"
   description   = "The Lambda function executed to customize the email address verification message"
@@ -24,25 +24,18 @@ module "cognito_custom_message_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }
 
 module "cognito_post_confirmation_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "cognito_post_confirmation"
   description   = "The Lambda function executed after post confirmation of email address"
@@ -50,34 +43,18 @@ module "cognito_post_confirmation_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  attach_policy_statements = true
-  policy_statements = {
-    ses = {
-      effect    = "Allow",
-      actions   = ["ses:SendEmail", "ses:SendRawEmail"],
-      resources = [var.ses_domain_identity_arn]
-    },
-  }
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }
 
 module "cognito_define_auth_challenge_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "cognito_define_auth_challenge"
   description   = "This Lambda function is invoked to initiate the custom authentication flow."
@@ -85,25 +62,18 @@ module "cognito_define_auth_challenge_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }
 
 module "cognito_create_auth_challenge_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "cognito_create_auth_challenge"
   description   = "This Lambda function is invoked to create a challenge to present to the user."
@@ -111,34 +81,18 @@ module "cognito_create_auth_challenge_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  attach_policy_statements = true
-  policy_statements = {
-    ses = {
-      effect    = "Allow",
-      actions   = ["ses:SendEmail", "ses:SendRawEmail"],
-      resources = [var.ses_domain_identity_arn]
-    },
-  }
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }
 
 module "cognito_verify_auth_challenge_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
 
   function_name = "cognito_verify_auth_challenge"
   description   = "This Lambda function is invoked to verify if the response from the user for a custom Auth Challenge is valid or not."
@@ -146,25 +100,18 @@ module "cognito_verify_auth_challenge_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }
 
 module "cognito_pre_sign_up_function" {
-  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=9633abb6b6d275d3a28604dbfa755098470420d4" # v6.5.0
+  source = "git::github.com/terraform-aws-modules/terraform-aws-lambda.git?ref=a3aef1392880f02f6b52bbd553c4d12f565541db" # v8.13.4
   count  = var.environment == "dev" ? 1 : 0
 
   function_name = "cognito_pre_sign_up"
@@ -173,19 +120,12 @@ module "cognito_pre_sign_up_function" {
   runtime       = "nodejs22.x"
   timeout       = local.lambda_timeout
 
-  create_package                          = false
-  local_existing_package                  = local.cognito_lambda_functions_artifact_path
-  hash_extra                              = local.package_json.version
-  ignore_source_code_hash                 = true
-  create_current_version_allowed_triggers = false
-  cloudwatch_logs_retention_in_days       = var.log_retention_days
+  create_package                    = false
+  local_existing_package            = local.cognito_lambda_functions_artifact_path
+  hash_extra                        = local.package_json.version
+  ignore_source_code_hash           = true
+  attach_cloudwatch_logs_policy     = false
+  cloudwatch_logs_retention_in_days = var.log_retention_days
 
   environment_variables = local.lambda_env_variables
-
-  allowed_triggers = {
-    cognito_devportal = {
-      principal  = "cognito-idp.amazonaws.com"
-      source_arn = aws_cognito_user_pool.devportal.arn
-    }
-  }
 }

@@ -17,9 +17,9 @@
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_dynamodb_chatbot_queries"></a> [dynamodb\_chatbot\_queries](#module\_dynamodb\_chatbot\_queries) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 715399dbe24f6443820bf5de80f6100b35d56355 |
-| <a name="module_dynamodb_chatbot_salts"></a> [dynamodb\_chatbot\_salts](#module\_dynamodb\_chatbot\_salts) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 715399dbe24f6443820bf5de80f6100b35d56355 |
-| <a name="module_dynamodb_chatbot_sessions"></a> [dynamodb\_chatbot\_sessions](#module\_dynamodb\_chatbot\_sessions) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 715399dbe24f6443820bf5de80f6100b35d56355 |
+| <a name="module_dynamodb_chatbot_queries"></a> [dynamodb\_chatbot\_queries](#module\_dynamodb\_chatbot\_queries) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 0be573f36fa436cc2953a2615eba89239c033e6c |
+| <a name="module_dynamodb_chatbot_salts"></a> [dynamodb\_chatbot\_salts](#module\_dynamodb\_chatbot\_salts) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 0be573f36fa436cc2953a2615eba89239c033e6c |
+| <a name="module_dynamodb_chatbot_sessions"></a> [dynamodb\_chatbot\_sessions](#module\_dynamodb\_chatbot\_sessions) | git::github.com/terraform-aws-modules/terraform-aws-dynamodb-table.git | 0be573f36fa436cc2953a2615eba89239c033e6c |
 | <a name="module_ecr"></a> [ecr](#module\_ecr) | git::https://github.com/terraform-aws-modules/terraform-aws-ecr.git | 9f4b587846551110b0db199ea5599f016570fefe |
 | <a name="module_ecs_cluster"></a> [ecs\_cluster](#module\_ecs\_cluster) | git::https://github.com/terraform-aws-modules/terraform-aws-ecs.git//modules/cluster | 8b97783def49997d18a6fcb00dc21ce1edc0f538 |
 | <a name="module_ecs_log_group"></a> [ecs\_log\_group](#module\_ecs\_log\_group) | git::https://github.com/terraform-aws-modules/terraform-aws-cloudwatch.git//modules/log-group | bf969da953bdbea229392255d2b36e7b720e917e |
