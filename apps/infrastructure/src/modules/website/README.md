@@ -89,7 +89,7 @@
 | <a name="input_next_cms_interlan_alb_dns_name"></a> [next\_cms\_interlan\_alb\_dns\_name](#input\_next\_cms\_interlan\_alb\_dns\_name) | The DNS name of the internal ALB for the CMS | `string` | n/a | yes |
 | <a name="input_next_public_mixpanel_api_host"></a> [next\_public\_mixpanel\_api\_host](#input\_next\_public\_mixpanel\_api\_host) | Mixpanel API host for the OpenNext server | `string` | n/a | yes |
 | <a name="input_nextjs_version"></a> [nextjs\_version](#input\_nextjs\_version) | The version of Next.js to use | `string` | n/a | yes |
-| <a name="input_webinar_video_api"></a> [webinar\_video\_api](#input\_webinar\_video\_api) | Configuration for the webinar heartbeat check, including target URL, execution interval in seconds, and whether the heartbeat is enabled. | <pre>object({<br/>    base_url            = string<br/>    interval_in_seconds = number<br/>    enabled             = bool<br/>  })</pre> | n/a | yes |
+| <a name="input_webinar_video_api"></a> [webinar\_video\_api](#input\_webinar\_video\_api) | Configuration for the webinar heartbeat check, including target URL and execution interval in seconds. | <pre>object({<br/>    base_url            = string<br/>    interval_in_seconds = number<br/>  })</pre> | n/a | yes |
 | <a name="input_aws_region"></a> [aws\_region](#input\_aws\_region) | AWS region to create resources. Default Milan | `string` | `"eu-south-1"` | no |
 | <a name="input_cdn_custom_headers"></a> [cdn\_custom\_headers](#input\_cdn\_custom\_headers) | n/a | <pre>list(object(<br/>    {<br/>      header   = string<br/>      override = bool<br/>      value    = string<br/>    }<br/>  ))</pre> | `[]` | no |
 | <a name="input_create_chatbot"></a> [create\_chatbot](#input\_create\_chatbot) | Defines if chatbot should be created | `bool` | `false` | no |
@@ -98,7 +98,6 @@
 | <a name="input_log_retention_days"></a> [log\_retention\_days](#input\_log\_retention\_days) | The number of days logs should be retained. Default is 90 days. | `number` | `90` | no |
 | <a name="input_next_public_feedback_form_enabled"></a> [next\_public\_feedback\_form\_enabled](#input\_next\_public\_feedback\_form\_enabled) | Defines if the feedback form should be enabled | `bool` | `false` | no |
 | <a name="input_next_public_ff_qualtrics"></a> [next\_public\_ff\_qualtrics](#input\_next\_public\_ff\_qualtrics) | Defines if the Qualtrics feature should be enabled | `bool` | `false` | no |
-| <a name="input_next_public_ff_webinars"></a> [next\_public\_ff\_webinars](#input\_next\_public\_ff\_webinars) | Defines if the webinars feature should be enabled | `bool` | `false` | no |
 | <a name="input_next_public_soap_api_page_active"></a> [next\_public\_soap\_api\_page\_active](#input\_next\_public\_soap\_api\_page\_active) | Defines if the SOAP API page should be active | `bool` | `false` | no |
 | <a name="input_publish_cloudfront_functions"></a> [publish\_cloudfront\_functions](#input\_publish\_cloudfront\_functions) | Defines if cloudfront functions should be published | `bool` | `false` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | n/a | `map(any)` | <pre>{<br/>  "CreatedBy": "Terraform"<br/>}</pre> | no |
