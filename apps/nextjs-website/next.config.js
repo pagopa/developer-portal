@@ -23,23 +23,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  async headers() {
-    const noIndex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
-    return [
-      { source: '/:locale(it)?/privacy-policy-2701', headers: noIndex },
-      { source: '/static-pages/:path*', headers: noIndex },
-    ];
-  },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: '/:locale(it)?/privacy-policy-2701',
-          destination:
-            '/static-pages/it/informativa_privacy_pagopa_developer_portal.html',
-        },
-      ],
-    };
+  webpack(config) {
+    config.module.rules.push({ test: /\.html$/, type: 'asset/source' });
+    return config;
   },
 };
 
