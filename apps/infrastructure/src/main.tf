@@ -157,7 +157,6 @@ module "website" {
   next_cms_interlan_alb_dns_name    = module.cms.internal_load_balancer.dns_name
   next_public_feedback_form_enabled = true
   next_public_ff_qualtrics          = true
-  next_public_ff_webinars           = true
   next_public_mixpanel_api_host     = var.next_public_mixpanel_api_host
   enable_regional_waf               = var.enable_regional_waf
 
@@ -171,7 +170,6 @@ module "website" {
   webinar_video_api = {
     base_url            = module.video_streaming.video_api_base_url
     interval_in_seconds = 60
-    enabled             = true
   }
 
 }
