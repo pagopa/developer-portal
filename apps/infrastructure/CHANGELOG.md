@@ -1,5 +1,11 @@
 # infrastructure
 
+## 15.1.0
+
+### Minor Changes
+
+- 8fa1a37: Removed unused webinar environment variables from the OpenNext Lambda configuration.
+
 ## 15.0.0
 
 ### Major Changes
