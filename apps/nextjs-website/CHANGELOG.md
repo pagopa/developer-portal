@@ -1,5 +1,11 @@
 # nextjs-website
 
+## 17.7.2
+
+### Patch Changes
+
+- c2371f4: Add static secondary privacy policy
+
 ## 17.7.1
 
 ### Patch Changes

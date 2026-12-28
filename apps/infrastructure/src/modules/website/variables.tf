@@ -114,12 +114,6 @@ variable "next_public_ff_qualtrics" {
   default     = false
 }
 
-variable "next_public_ff_webinars" {
-  type        = bool
-  description = "Defines if the webinars feature should be enabled"
-  default     = false
-}
-
 variable "next_public_mixpanel_api_host" {
   type        = string
   description = "Mixpanel API host for the OpenNext server"
@@ -150,9 +144,8 @@ variable "webinar_video_api" {
   type = object({
     base_url            = string
     interval_in_seconds = number
-    enabled             = bool
   })
-  description = "Configuration for the webinar heartbeat check, including target URL, execution interval in seconds, and whether the heartbeat is enabled."
+  description = "Configuration for the webinar heartbeat check, including target URL and execution interval in seconds."
 }
 
 variable "cognito_user_pool_id" {
