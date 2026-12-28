@@ -1,5 +1,11 @@
 # infrastructure
 
+## 15.0.0
+
+### Major Changes
+
+- b247021: Upgrade Terraform Lambda and DynamoDB modules and migrate their state addresses, while removing deprecated AWS provider arguments.
+
 ## 14.18.0
 
 ### Minor Changes

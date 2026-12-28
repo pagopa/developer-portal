@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PagoPA Developer Portal - Informativa sul trattamento dei dati personali</title>
+    <meta name="description" content="Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento (UE) 2016/679 per il Developer Portal di PagoPA S.p.A.">
+
+    <!-- Google Font: Titillium Web (font ufficiale Bootstrap Italia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Stili istituzionali PagoPA -->
+    <style>
+        :root {
+            --pagopa-primary: #0066CC;
+            --pagopa-primary-dark: #004C99;
+            --pagopa-primary-light: #EBF4FF;
+            --pagopa-text: #17324D;
+            --pagopa-text-muted: #5C6F82;
+            --pagopa-border: #E6E9F2;
+            --pagopa-bg-light: #F5F6F8;
+            --pagopa-footer-bg: #F2F4F7;
+            --pagopa-footer-bottom: #E8ECEF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Titillium Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--pagopa-text);
+            background-color: #FFFFFF;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--pagopa-primary);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            transition: color 0.15s ease-in-out;
+        }
+
+        a:hover {
+            color: var(--pagopa-primary-dark);
+        }
+
+        /* Header fisso istituzionale */
+        .pagopa-header {
+            height: 64px;
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(23, 50, 77, 0.08);
+            border-bottom: 1px solid var(--pagopa-border);
+            z-index: 1030;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        .pagopa-header .navbar-brand {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--pagopa-text);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagopa-header .navbar-brand:hover {
+            color: var(--pagopa-primary);
+        }
+
+        .brand-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--pagopa-primary);
+            background-color: var(--pagopa-primary-light);
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+        }
+
+        main {
+            padding-top: 2.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: var(--pagopa-text);
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--pagopa-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Accordion istituzionale pulito */
+        .accordion-item--custom {
+            background-color: #FFFFFF;
+            border: none;
+            border-bottom: 1px solid var(--pagopa-border);
+            border-radius: 0 !important;
+            scroll-margin-top: 84px;
+        }
+
+        .accordion-item--custom:first-of-type {
+            border-top: 1px solid var(--pagopa-border);
+        }
+
+        .accordion-item--custom .accordion-button {
+            background-color: transparent;
+            color: var(--pagopa-text);
+            font-weight: 700;
+            font-size: 1.125rem;
+            padding: 1.25rem 0.5rem;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .accordion-item--custom .accordion-button:hover {
+            color: var(--pagopa-primary);
+        }
+
+        .accordion-item--custom .accordion-button:not(.collapsed) {
+            color: var(--pagopa-primary);
+            background-color: transparent;
+        }
+
+        .accordion-item--custom .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230066CC' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5' stroke-width='2'/%3e%3c/svg%3e");
+            background-size: 1rem;
+        }
+
+        .accordion-item--custom .accordion-body {
+            padding: 0.25rem 0.5rem 1.75rem 0.5rem;
+            color: var(--pagopa-text);
+            font-size: 1rem;
+        }
+
+        .accordion-body ul {
+            padding-left: 1.25rem;
+        }
+
+        .accordion-body ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .accordion-body-section {
+            border-color: var(--pagopa-border) !important;
+        }
+
+        .fs-20 {
+            font-size: 1.15rem;
+            color: var(--pagopa-text);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Pulsante e pannello Indice dell'informativa */
+        .menu-anchor__button {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1040;
+            background-color: var(--pagopa-primary);
+            border-color: var(--pagopa-primary);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .menu-anchor__button:hover,
+        .menu-anchor__button:focus {
+            background-color: var(--pagopa-primary-dark);
+            border-color: var(--pagopa-primary-dark);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.35);
+        }
+
+        .menu-anchor {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 340px;
+            max-width: calc(100vw - 32px);
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 1045;
+            background-color: #FFFFFF;
+            border: 1px solid var(--pagopa-border);
+            border-radius: 12px;
+            box-shadow: 0 12px 36px rgba(23, 50, 77, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+
+        .menu-anchor.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-anchor__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.15rem 0.75rem;
+            border-bottom: 1px solid var(--pagopa-border);
+            position: sticky;
+            top: 0;
+            background-color: #FFFFFF;
+            z-index: 2;
+        }
+
+        .menu-anchor__header h6 {
+            color: var(--pagopa-primary);
+            font-weight: 700;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .menu-close-btn {
+            background: transparent;
+            border: none;
+            padding: 0.25rem;
+            color: var(--pagopa-text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-close-btn:hover {
+            background-color: var(--pagopa-bg-light);
+            color: var(--pagopa-text);
+        }
+
+        .menu-anchor__list {
+            list-style: none;
+            margin: 0;
+            padding: 0.5rem 0.75rem 0.85rem;
+        }
+
+        .menu-anchor__list li a {
+            display: block;
+            padding: 0.45rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--pagopa-text);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .menu-anchor__list li a:hover {
+            background-color: var(--pagopa-primary-light);
+            color: var(--pagopa-primary);
+        }
+
+        /* Footer istituzionale */
+        .pagopa-footer {
+            background-color: var(--pagopa-footer-bg);
+            border-top: 1px solid var(--pagopa-border);
+            color: var(--pagopa-text);
+        }
+
+        .footer-container {
+            padding: 3rem 1.5rem 2.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--pagopa-text-muted);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-menu li a {
+            color: var(--pagopa-text);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .footer-menu li a:hover {
+            color: var(--pagopa-primary);
+            text-decoration: underline;
+        }
+
+        .social-footer {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.25rem 0;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-footer li a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            color: var(--pagopa-text);
+            border: 1px solid var(--pagopa-border);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .social-footer li a:hover {
+            background-color: var(--pagopa-primary);
+            border-color: var(--pagopa-primary);
+            color: #FFFFFF;
+        }
+
+        .footer-info {
+            background-color: var(--pagopa-footer-bottom);
+            border-top: 1px solid var(--pagopa-border);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .footer-info__content {
+            max-width: 1280px;
+            margin: 0 auto;
+            font-size: 0.82rem;
+            color: var(--pagopa-text-muted);
+        }
+
+        .footer-info__content p {
+            margin: 0;
+        }
+
+        .pagopa-logo-svg {
+            height: 30px;
+            width: auto;
+            fill: var(--pagopa-text);
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header fisso -->
+    <header class="pb-5">
+        <nav class="pagopa-header position-fixed top-0 w-100" aria-label="Intestazione principale">
+            <div class="container-fluid d-flex align-items-center justify-content-between" style="max-width: 1280px;">
+                <a class="navbar-brand mb-0" href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer">
+                    PagoPA S.p.A.
+                    <span class="brand-badge">Developer Portal</span>
+                </a>
+                <a href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-decoration-none d-none d-sm-inline-flex align-items-center gap-1">
+                    Vai al portale
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenuto principale -->
+    <main class="my-4 container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+                <section class="mb-4 pb-2">
+                    <h1 class="page-title">Informativa sul trattamento dei dati personali</h1>
+                    <p class="page-subtitle mb-0">Resa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR) — PagoPA Developer Portal</p>
+                </section>
+
+                <section id="infoEstesa" class="mb-5">
+                    <div class="accordion border-0" id="accordionInformativa">
+
+                        <!-- 1. Premessa -->
+                        <div id="premessa" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button border-0" type="button" data-bs-toggle="collapse" data-bs-target="#premessaAccordion" aria-expanded="true" aria-controls="premessaAccordion">
+                                    1. Informativa sul trattamento dei dati personali
+                                </button>
+                            </h2>
+                            <div id="premessaAccordion" class="accordion-collapse collapse show border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>
+                                        La presente informativa, resa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (di seguito il “Regolamento”), descrive le modalità del trattamento dei dati personali di coloro (“Utenti”) che approdano sul sito <a href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer">https://developer.pagopa.it/</a> (il “Sito”) per consultare la documentazione afferente i prodotti di PagoPA S.p.A. e di coloro che decidono facoltativamente di registrarsi al Sito per rimanere aggiornati e fruire di servizi aggiuntivi quali ad esempio webinar o chatbot (di seguito genericamente “Servizi”).
+                                    </p>
+                                    <p class="mb-0">
+                                        Il Sito <a href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer">https://developer.pagopa.it/</a> è gestito dalla società PagoPA S.p.A. (di seguito anche “Società”).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Titolare del trattamento -->
+                        <div id="titolare" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#titolareAccordion" aria-expanded="false" aria-controls="titolareAccordion">
+                                    2. Titolare del trattamento
+                                </button>
+                            </h2>
+                            <div id="titolareAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        Il Titolare del trattamento è PagoPA S.p.A., con sede in Roma, Piazza Colonna 370, CAP - 00187, n. di iscrizione a Registro Imprese di Roma, CF e P.IVA 15376371009 (di seguito il “Titolare”), PEC <a href="mailto:pagopaspa@pec.pagopa.it">pagopaspa@pec.pagopa.it</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Responsabile Protezione Dati -->
+                        <div id="dpo" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#dpoAccordion" aria-expanded="false" aria-controls="dpoAccordion">
+                                    3. Responsabile Protezione Dati
+                                </button>
+                            </h2>
+                            <div id="dpoAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        La società PagoPA S.p.A. ha nominato un proprio Responsabile della Protezione dei dati, ai sensi dell’art. 37 del Regolamento, che può essere contattato tramite il <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form di contatto</a> disponibile sul sito web della Società nella sezione “Diritto alla protezione dei dati personali” o in alternativa tramite posta ordinaria scrivendo all’indirizzo: Via Sardegna n. 38 - 00187, ROMA (sede operativa della Società).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Autorità di controllo -->
+                        <div id="autorita" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#autoritaAccordion" aria-expanded="false" aria-controls="autoritaAccordion">
+                                    4. Autorità di controllo
+                                </button>
+                            </h2>
+                            <div id="autoritaAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p><strong>Garante per la protezione dei dati personali</strong></p>
+                                    <ul class="mb-0">
+                                        <li><strong>Indirizzo e-mail:</strong> <a href="mailto:garante@gpdp.it">garante@gpdp.it</a></li>
+                                        <li><strong>Indirizzo PEC:</strong> <a href="mailto:protocollo@pec.gpdp.it">protocollo@pec.gpdp.it</a></li>
+                                        <li><strong>Sito web:</strong> <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">https://www.garanteprivacy.it</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Dati personali trattati, finalità e base giuridica del trattamento -->
+                        <div id="datiRaccolti" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#datiRaccoltiAccordion" aria-expanded="false" aria-controls="datiRaccoltiAccordion">
+                                    5. Dati personali trattati, finalità e base giuridica del trattamento
+                                </button>
+                            </h2>
+                            <div id="datiRaccoltiAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>
+                                        La Società tratta i tuoi dati per la gestione e lo sviluppo del Sito, per la sicurezza dello stesso e nonché anche al fine di rendere fruibili i Servizi del Sito erogati agli Utenti.
+                                    </p>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">a) Utenti che visitano il Sito</h3>
+                                        <p>Per gli Utenti che visitano il Sito i dati personali trattati sono:</p>
+                                        <ul class="mb-3">
+                                            <li>dati di navigazione: indirizzo IP, sistema operativo utilizzato, il fornitore e/o la versione del software client richiedente, il device id e l’identificativo di browser utilizzati;</li>
+                                            <li>log: indirizzo IP, URL di navigazione, comprensivo di path e parametri, data/ora di navigazione;</li>
+                                            <li>cookie (cfr. <a href="#cookie" class="internal-section-link">Avviso Cookie</a>);</li>
+                                            <li>coordinate del puntatore del mouse e del click operanti nella visualizzazione del video tutorial sul Sito.</li>
+                                        </ul>
+                                        <p>Non è prevista alcuna forma di processo decisionale automatizzato che comporti effetti giuridici sull’interessato.</p>
+                                        <p class="mb-0">Nel merito tali finalità vengono perseguite da PagoPA S.p.A. in ragione dell’esercizio di un compito di interesse pubblico, di cui all’art. 6 comma 1 lett. e) GDPR.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">b) Utenti che si registrano al Sito</h3>
+                                        <p>Per gli Utenti che decidono di registrarsi al Sito, al fine di migliorare la navigazione e fruizione del Developer Portal per gli stessi, i dati personali trattati in via ulteriore sono:</p>
+                                        <ul class="mb-3">
+                                            <li>nome e cognome;</li>
+                                            <li>indirizzo e-mail;</li>
+                                            <li>password e nome utente;</li>
+                                            <li>tipologia ente o azienda di riferimento e prodotti PagoPA di interesse;</li>
+                                            <li>ruolo/job position di riferimento.</li>
+                                        </ul>
+                                        <p class="mb-0">Tale finalità viene perseguita da PagoPA S.p.A. in ragione del contratto instaurato tra le parti all’atto della volontà dell’Utente di iscriversi al Sito ed in ragione del pubblico interesse perseguito dalla Società nell’erogazione dei propri Servizi ai sensi dell’art. 6 comma 1 lett. b) ed e) GDPR.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">c) Servizi aggiuntivi (Webinar e Chatbot)</h3>
+                                        <p>Per gli utenti che decidono di registrarsi al sito, in via ulteriore sono resi disponibili dei servizi aggiuntivi, quali webinar e chatbot, per i quali vengono trattati i seguenti dati:</p>
+                                        <p class="mb-1"><strong>Webinar</strong></p>
+                                        <ul class="mb-3">
+                                            <li>indirizzo IP;</li>
+                                            <li>nome e cognome;</li>
+                                            <li>domande effettuate dall’Utente durante la sessione di webinar;</li>
+                                        </ul>
+                                        <p class="mb-1"><strong>Chatbot</strong></p>
+                                        <ul class="mb-3">
+                                            <li>domande effettuate dall’Utente al chatbot e conversazioni;</li>
+                                            <li>eventuali feedback negativi rilasciati dall’Utente alle risposte fornite dal chatbot.</li>
+                                        </ul>
+                                        <p class="mb-0">Tale attività di trattamento trova legittimità nella base giuridica relativa all’art. 6 comma 1 lett. e) in funzione della natura di pubblico interesse perseguito dalla Società nell’erogazione dei propri Servizi.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">d) Newsletter e survey</h3>
+                                        <p>La Società può trattare inoltre i tuoi dati al fine di inviare email (previa iscrizione facoltativa alla newsletter e/o a ricevere survey) relative, nel caso della newsletter ad aggiornamenti sui prodotti e novità inerenti il Developer Portal, e nel caso delle survey per rispondere a sondaggi sui prodotti, novità e webinar del Developer Portal. I dati trattati per le espresse finalità sono:</p>
+                                        <ul class="mb-3">
+                                            <li>nome, cognome e ruolo ricoperto dall’utente;</li>
+                                            <li>indirizzo e-mail;</li>
+                                        </ul>
+                                        <p class="mb-0">Nel merito, tali finalità vengono perseguite in ragione del consenso eventualmente prestato, ai sensi dell’art. 6 comma 1 lett. a) GDPR.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">e) Proposte di nuovi contenuti e approfondimenti</h3>
+                                        <p>Gli utenti registrati al Developer Portal possono inviare proposte di nuovi contenuti e/o approfondimenti relativamente ai prodotti di PagoPA, compilando il modulo (form) specificatamente dedicato e raggiungibile tramite le CTA situate all’interno del Developer Portal.</p>
+                                        <p>A tal fine tratta i seguenti dati:</p>
+                                        <ul class="mb-3">
+                                            <li>nome, cognome;</li>
+                                            <li>indirizzo e-mail;</li>
+                                            <li>oggetto e corpo della richiesta;</li>
+                                            <li>autorizzazione al ricontatto.</li>
+                                        </ul>
+                                        <p class="mb-0">Nel merito, tali finalità vengono perseguite in ragione del consenso eventualmente prestato, ai sensi dell’art. 6 comma 1 lett. a) GDPR.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-4">
+                                        <h3 class="fs-20 fw-bold">f) Monitoraggio presenza webinar live e attestato di partecipazione</h3>
+                                        <p>La Società può trattare i dati degli utenti per monitorare la presenza durante i webinar live per la generazione e il download dell’attestato di partecipazione in formato PDF, qualora vi sia la fruizione di almeno l’80% della diretta.</p>
+                                        <p>A tal fine tratta i seguenti dati:</p>
+                                        <ul class="mb-3">
+                                            <li>nome, cognome;</li>
+                                            <li>dati tecnici (indirizzo IP e User Agent);</li>
+                                            <li>dati di tracciamento della sessione (User ID, Session ID, Webinar ID).</li>
+                                        </ul>
+                                        <p class="mb-0">Tale attività di trattamento trova legittimità nella base giuridica del consenso dell’interessato (art. 6, par. 1, lett. a del GDPR), espresso tramite modale/banner.</p>
+                                    </div>
+
+                                    <div class="accordion-body-section border-top pt-4 mb-0">
+                                        <h3 class="fs-20 fw-bold">g) Raccolta feedback qualitativi (“Voice of Customer”)</h3>
+                                        <p>La Società tratta i dati degli utenti al fine di raccogliere feedback qualitativi tramite l’ascolto diretto (“Voice of Customer”) per migliorare contenuti ed esperienza d’uso del Developer Portal, e gestire eventuali attività di follow-up per rispondere a segnalazioni o criticità tecniche, con esclusione di finalità di marketing.</p>
+                                        <p>I dati trattati per tale finalità sono:</p>
+                                        <ul class="mb-3">
+                                            <li>indirizzo e-mail (definito come dato di contatto);</li>
+                                            <li>feedback qualitativi forniti nel testo libero;</li>
+                                            <li>dati di navigazione contestuali (es. pagina di attivazione della survey);</li>
+                                            <li>metadati tecnici del customer journey.</li>
+                                        </ul>
+                                        <p class="mb-0">Tali finalità vengono perseguite in ragione del consenso esplicito prestato dall’interessato (art. 6, par. 1, lett. a del GDPR), richiesto all’avvio della survey.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Modalità di trattamento -->
+                        <div id="modalita" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#modalitaAccordion" aria-expanded="false" aria-controls="modalitaAccordion">
+                                    6. Modalità di trattamento
+                                </button>
+                            </h2>
+                            <div id="modalitaAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>
+                                        I dati personali di riferimento sono trattati adottando adeguate misure di sicurezza volte ad impedire l’accesso, la divulgazione, la modifica o la distruzione non autorizzate dei dati personali. Tutti i dipendenti della Società che hanno accesso ai dati personali sono debitamente designati quali soggetti autorizzati al trattamento e ciascuno di essi è incaricato di trattare unicamente i dati strettamente necessari allo svolgimento delle proprie mansioni lavorative. Il trattamento è effettuato prevalentemente mediante strumenti informatici, con modalità organizzative e logiche strettamente correlate alle finalità sopra indicate.
+                                    </p>
+                                    <p class="mb-0">
+                                        Oltre al Titolare, in alcuni casi, possono avere accesso ai dati, a seguito di comunicazione da parte dello stesso, anche ulteriori soggetti coinvolti nella gestione e l’erogazione del Servizio, nominati, ove necessario, quali responsabili del trattamento ai sensi dell’art. 28 del Regolamento (UE) 2016/679. Tali soggetti trattano i dati esclusivamente per attività funzionali o comunque strettamente connesse allo svolgimento dei servizi richiesti.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Categorie di destinatari -->
+                        <div id="destinatari" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#destinatariAccordion" aria-expanded="false" aria-controls="destinatariAccordion">
+                                    7. Categorie di destinatari
+                                </button>
+                            </h2>
+                            <div id="destinatariAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>Il Titolare, nello svolgimento delle proprie attività, ha la facoltà di trasmettere eventualmente e su richiesta i dati alle seguenti categorie di destinatari:</p>
+                                    <ul class="mb-0">
+                                        <li>responsabili del trattamento;</li>
+                                        <li>altri soggetti pubblici che ne facciano richiesta per l’esecuzione di un compito di interesse pubblico o connesso all’esercizio di un pubblico potere o per adempiere a un obbligo legale o contrattuale.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. Trasferimenti verso paesi terzi -->
+                        <div id="paesiTerzi" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#paesiTerziAccordion" aria-expanded="false" aria-controls="paesiTerziAccordion">
+                                    8. Trasferimenti verso paesi terzi
+                                </button>
+                            </h2>
+                            <div id="paesiTerziAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        La Società si avvale di fornitori europei e non per l’erogazione dei propri servizi. Abbiamo concluso con tali fornitori accordi di servizio ai sensi dell’art. 28 del Regolamento. Tutti i fornitori sono conformi al GDPR e utilizziamo uno o più meccanismi che garantiscano adeguati livelli di tutela (es. verifica dell’adesione degli stessi al Data Privacy Framework). In particolare, ancor di più, i fornitori che risiedono al di fuori dello Spazio Economico Europeo (SEE), compresi negli USA, sono stati adeguatamente selezionati e oltre ad esser nominati ai sensi dell’art. 28 GDPR, e nel rispetto degli articoli 46, 47 e 49 del GDPR, hanno stipulato le Clausole Contrattuali Standard della Commissione Europea per garantire adeguati livelli di tutela, oltre a eventuali misure supplementari ove possibili e necessarie per rafforzare i livelli di tutela stessi. Per maggiori informazioni è possibile scrivere tramite il presente <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form di contatto</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 9. Periodo di conservazione -->
+                        <div id="conservazione" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#conservazioneAccordion" aria-expanded="false" aria-controls="conservazioneAccordion">
+                                    9. Periodo di conservazione
+                                </button>
+                            </h2>
+                            <div id="conservazioneAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>
+                                        I dati personali acquisiti tramite il presente Sito sono conservati per il tempo necessario: i) per il corretto svolgimento del Servizio richiesto, ii) per motivi di interesse pubblico, e iii) per l’adempimento degli obblighi legali connessi.
+                                    </p>
+                                    <p class="mb-0">
+                                        Nel rispetto dei principi di proporzionalità e necessità, i dati non sono conservati per periodi più lunghi rispetto a quelli indispensabili alla realizzazione delle finalità sopra indicate e dunque al diligente svolgimento del Servizio. Nello specifico le domande effettuate dall’Utente al chatbot sono conservate per un periodo massimo di sei mesi, trascorso il quale vengono cancellate automaticamente, l’Utente in ogni caso può eliminare in qualsiasi momento le stesse. Per maggiori informazioni è possibile scrivere tramite il presente <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form di contatto</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 10. Diritti degli interessati -->
+                        <div id="diritti" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#dirittiAccordion" aria-expanded="false" aria-controls="dirittiAccordion">
+                                    10. Diritti degli interessati
+                                </button>
+                            </h2>
+                            <div id="dirittiAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        Gli interessati hanno il diritto di ottenere, nei casi previsti, l’accesso ai propri dati personali e la rettifica o la cancellazione degli stessi nelle forme e nei limiti previsti dal Regolamento negli artt. 15 e ss. Inoltre, gli interessati, laddove ricorrano i presupposti, hanno diritto alla limitazione del trattamento che li riguarda o di opporsi al trattamento, oltre al diritto alla portabilità dei dati (artt. 18 e 21 del Regolamento). Tali richieste potranno essere indirizzate al Titolare, tramite il presente <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form di contatto</a>. Il <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form</a> è altresì disponibile sul sito web della Società nella sezione “Diritto alla protezione dei dati personali”.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 11. Diritti di reclamo -->
+                        <div id="reclamo" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#reclamoAccordion" aria-expanded="false" aria-controls="reclamoAccordion">
+                                    11. Diritti di reclamo
+                                </button>
+                            </h2>
+                            <div id="reclamoAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        Qualora l’interessato ritenga che il trattamento dei propri dati personali avvenga in violazione di quanto previsto dalla normativa vigente, avrà il diritto di proporre reclamo all’Autorità di controllo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 12. Modifiche -->
+                        <div id="modifiche" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#modificheAccordion" aria-expanded="false" aria-controls="modificheAccordion">
+                                    12. Modifiche
+                                </button>
+                            </h2>
+                            <div id="modificheAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p class="mb-0">
+                                        Il Titolare si riserva il diritto di apportare alla presente informativa, a propria esclusiva discrezione ed in qualunque momento, tutte le modifiche ritenute opportune o rese obbligatorie dalle norme di volta in volta vigenti, dandone adeguata pubblicità agli utenti. Si prega dunque di consultare spesso questa pagina, prendendo a riferimento la data di ultima modifica indicata in fondo alla stessa. In caso di mancata accettazione delle modifiche effettuate, l’utente è invitato a cessare l’utilizzo del Sito e a chiedere al Titolare la rimozione dei propri dati personali; salvo quanto diversamente specificato, la precedente versione dell’informativa continuerà ad applicarsi ai dati personali raccolti sino a quel momento.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 13. Cookie, traccianti e altre informazioni memorizzate -->
+                        <div id="cookie" class="accordion-item accordion-item--custom">
+                            <h2 class="accordion-header p-0">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#cookieAccordion" aria-expanded="false" aria-controls="cookieAccordion">
+                                    13. Cookie, traccianti e altre informazioni memorizzate
+                                </button>
+                            </h2>
+                            <div id="cookieAccordion" class="accordion-collapse collapse border-0" data-bs-parent="#accordionInformativa">
+                                <div class="accordion-body">
+                                    <p>
+                                        Il presente Avviso Cookie è parte della nostra Informativa sulla privacy. Per ulteriori informazioni su di noi, e su come proteggiamo informazioni degli utenti, si prega di consultare la nostra Informativa sulla privacy.
+                                    </p>
+                                    <p>
+                                        Il Sito utilizza cookie tecnici di navigazione o di sessione che garantiscono la normale navigazione e fruizione del Sito (essi vengono memorizzati sul terminale dell’utente sino alla chiusura del browser). Detti cookie sono utilizzati nella misura strettamente necessaria per rendere il Servizio. Essi garantiscono un’adeguata fruizione del Sito e consentono all’utente di navigare e utilizzare servizi e opzioni. Il loro utilizzo esula da scopi ulteriori e tali cookie sono installati direttamente dal gestore del Sito (rientrano, dunque, nella categoria di cookie di prima parte o proprietari).
+                                    </p>
+                                    <p>
+                                        Per l’installazione dei suddetti cookie non è richiesto il preventivo consenso degli utenti, mentre resta fermo l’obbligo di dare l’informativa ai sensi dell’art. 13 del Regolamento e dell’art. 122 del D. Lgs. 196/2003 e ss.mm.ii. (Codice Privacy).
+                                    </p>
+                                    <p>
+                                        Il Sito presenta inoltre cookie di terze parti, creati e gestiti da soggetti diversi dal titolare del sito che si sta visitando e sui quali lo stesso non ha e non può avere alcun controllo, di cui viene richiesto all’Utente preventivo consenso.
+                                    </p>
+                                    <p>
+                                        I cookie vengono conservati per un periodo non superiore a 6 mesi dal momento della raccolta, salvo che la loro ulteriore conservazione non si renda necessaria per l’accertamento di reati.
+                                    </p>
+                                    <p>
+                                        Gli utenti possono scegliere di disabilitare i cookie intervenendo sulle impostazioni del proprio browser di navigazione secondo le istruzioni rese disponibili dai relativi fornitori ai link di seguito indicati ed inoltre decidendo di disabilitare i cookie del Sito mediante il banner cookie.
+                                    </p>
+                                    <ul class="mb-3">
+                                        <li><a href="https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DDesktop&hl=it" target="_blank" rel="noopener noreferrer">Chrome</a></li>
+                                        <li><a href="https://support.mozilla.org/it/kb/Attivare%20e%20disattivare%20i%20cookie" target="_blank" rel="noopener noreferrer">Firefox</a></li>
+                                        <li><a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a></li>
+                                        <li><a href="https://support.microsoft.com/it-it/help/4027947/windows-delete-cookies" target="_blank" rel="noopener noreferrer">Edge</a></li>
+                                        <li><a href="https://help.opera.com/en/latest/web-preferences/#cookies" target="_blank" rel="noopener noreferrer">Opera</a></li>
+                                    </ul>
+                                    <p class="mb-0">
+                                        I tuoi feedback sono importanti per migliorare il Sito, anche sulle questioni privacy! Se qualcosa che riguarda la tua privacy non ti convince, non ti è chiaro o ritieni che dovremmo agire diversamente, scrivici utilizzando il <a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">form</a> dedicato alla gestione delle richieste degli interessati.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Bottone fisso per aprire/chiudere l'Indice dell'informativa -->
+        <button id="toggleIndexBtn" type="button" class="btn menu-anchor__button" aria-expanded="false" aria-controls="indexPanel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Indice dell’informativa
+        </button>
+
+        <!-- Pannello laterale Indice dell'informativa -->
+        <div id="indexPanel" class="menu-anchor" role="navigation" aria-label="Indice dell'informativa">
+            <div class="menu-anchor__header">
+                <h6>Indice dell’informativa</h6>
+                <button id="closeIndexBtn" type="button" class="menu-close-btn" aria-label="Chiudi indice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <ul class="menu-anchor__list">
+                <li><a href="#premessa" class="index-link">1. Informativa sul trattamento dei dati personali</a></li>
+                <li><a href="#titolare" class="index-link">2. Titolare del trattamento</a></li>
+                <li><a href="#dpo" class="index-link">3. Responsabile Protezione Dati</a></li>
+                <li><a href="#autorita" class="index-link">4. Autorità di controllo</a></li>
+                <li><a href="#datiRaccolti" class="index-link">5. Dati personali trattati, finalità e base giuridica</a></li>
+                <li><a href="#modalita" class="index-link">6. Modalità di trattamento</a></li>
+                <li><a href="#destinatari" class="index-link">7. Categorie di destinatari</a></li>
+                <li><a href="#paesiTerzi" class="index-link">8. Trasferimenti verso paesi terzi</a></li>
+                <li><a href="#conservazione" class="index-link">9. Periodo di conservazione</a></li>
+                <li><a href="#diritti" class="index-link">10. Diritti degli interessati</a></li>
+                <li><a href="#reclamo" class="index-link">11. Diritti di reclamo</a></li>
+                <li><a href="#modifiche" class="index-link">12. Modifiche</a></li>
+                <li><a href="#cookie" class="index-link">13. Cookie, traccianti e altre informazioni memorizzate</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer istituzionale -->
+    <footer class="pagopa-footer">
+        <div class="footer-container container-fluid">
+            <div class="row gy-4">
+                <div class="col-md-3 text-md-start text-center">
+                    <a aria-label="Link: vai al sito di PagoPA S.p.A." href="https://www.pagopa.it/it/" target="_blank" rel="noopener noreferrer" class="d-inline-block">
+                        <svg viewBox="0 0 119 33" focusable="false" aria-labelledby="logo-pagoPA-company-titleID" role="img" class="pagopa-logo-svg">
+                            <title id="logo-pagoPA-company-titleID">PagoPA</title>
+                            <path opacity=".4" fill-rule="evenodd" clip-rule="evenodd" d="M114.338 25.099h3.718V2.324h-3.718v2.97a11.347 11.347 0 0 0-7.669-2.97 11.375 11.375 0 0 0-9.528 5.15 11.334 11.334 0 0 1 1.86 6.237 11.33 11.33 0 0 1-1.86 6.238 11.377 11.377 0 0 0 9.528 5.15c2.954 0 5.645-1.125 7.669-2.97v2.97ZM99 13.71a7.67 7.67 0 1 1 15.338 0 7.67 7.67 0 0 1-15.338 0ZM3.718 5.294v-2.97H0v29.282h3.718v-9.477a11.345 11.345 0 0 0 7.67 2.97c3.985 0 7.493-2.049 9.527-5.15a11.334 11.334 0 0 1-1.859-6.238c0-2.303.684-4.446 1.86-6.237a11.377 11.377 0 0 0-9.529-5.15 11.346 11.346 0 0 0-7.669 2.97Zm0 8.417a7.669 7.669 0 1 1 15.338 0 7.669 7.669 0 0 1-15.338 0Z"></path>
+                            <path opacity=".7" fill-rule="evenodd" clip-rule="evenodd" d="M41.83 5.304v-2.98h-3.718v2.97a11.346 11.346 0 0 0-7.669-2.97c-6.288 0-11.387 5.098-11.387 11.387 0 6.29 5.099 11.388 11.387 11.388 2.954 0 5.646-1.125 7.67-2.97v2.97h3.718v-2.925a11.39 11.39 0 0 1-3.719-8.435c0-3.342 1.434-6.348 3.719-8.435Zm-19.055 8.407a7.669 7.669 0 1 1 15.338 0 7.669 7.669 0 0 1-15.338 0ZM79.944 5.293V2.324h-3.719v2.97a11.358 11.358 0 0 1 3.719 8.417c0 3.335-1.434 6.335-3.719 8.418v9.477h3.719v-9.477a11.346 11.346 0 0 0 7.669 2.97C93.902 25.099 99 20 99 13.71S93.902 2.324 87.613 2.324a11.346 11.346 0 0 0-7.669 2.97Zm0 8.418a7.669 7.669 0 1 1 15.338 0 7.669 7.669 0 0 1-15.338 0Z"></path>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M60.887 0v5.293l.157-.14a11.344 11.344 0 0 1 7.513-2.83c6.288 0 11.387 5.1 11.387 11.388 0 6.29-5.099 11.388-11.388 11.388a11.345 11.345 0 0 1-7.668-2.97v3.02c0 2.9-1.16 5.627-3.196 7.7l-.15.151-2.604-2.66c1.383-1.36 2.179-3.123 2.229-5.002l.002-.189v-2.975A11.333 11.333 0 0 1 49.5 25.15c-6.289 0-11.387-5.11-11.387-11.41 0-6.303 5.098-11.411 11.387-11.411 2.954 0 5.645 1.127 7.67 2.975V0h3.717ZM49.5 6.055c-4.235 0-7.669 3.44-7.669 7.684s3.434 7.685 7.67 7.685c4.235 0 7.668-3.44 7.668-7.685 0-4.244-3.433-7.684-7.669-7.684Zm11.388 7.656a7.669 7.669 0 1 1 15.338 0 7.669 7.669 0 0 1-15.338 0Z"></path>
+                        </svg>
+                    </a>
+                    <ul class="footer-menu">
+                        <li><a href="https://www.pagopa.it/it/societa/chi-siamo" target="_blank" rel="noopener noreferrer">Chi siamo</a></li>
+                        <li><a href="https://www.pagopa.it/it/opportunita/pnrr/progetti" target="_blank" rel="noopener noreferrer">PNRR</a></li>
+                        <li><a href="https://www.pagopa.it/it/media" target="_blank" rel="noopener noreferrer">Media</a></li>
+                        <li><a href="https://www.pagopa.it/it/lavora-con-noi" target="_blank" rel="noopener noreferrer">Lavora con noi</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 d-none d-md-block"></div>
+
+                <div class="col-md-3 text-md-start text-center">
+                    <span class="footer-heading text-uppercase">Risorse</span>
+                    <ul class="footer-menu">
+                        <li><a href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer">Developer Portal</a></li>
+                        <li><a href="https://developer.pagopa.it/privacy-policy" target="_blank" rel="noopener noreferrer">Informativa Privacy</a></li>
+                        <li><a href="https://www.pagopa.it/it/certificazioni/" target="_blank" rel="noopener noreferrer">Certificazioni</a></li>
+                        <li><a href="https://developer.pagopa.it/" target="_blank" rel="noopener noreferrer">Sicurezza delle informazioni</a></li>
+                        <li><a href="https://privacyportal-de.onetrust.com/webform/77f17844-04c3-4969-a11d-462ee77acbe1/9ab6533d-be4a-482e-929a-0d8d2ab29df8" target="_blank" rel="noopener noreferrer">Diritto alla protezione dei dati personali</a></li>
+                        <li><a href="https://pagopa.portaleamministrazionetrasparente.it/pagina746_altri-contenuti.html" target="_blank" rel="noopener noreferrer">Società trasparente</a></li>
+                        <li><a href="https://www.pagopa.it/it/responsible-disclosure-policy/" target="_blank" rel="noopener noreferrer">Responsible Disclosure Policy</a></li>
+                        <li><a href="https://pagopa.portaleamministrazionetrasparente.it/pagina746_altri-contenuti.html" target="_blank" rel="noopener noreferrer">Modello 231</a></li>
+                        <li><a href="https://developer.pagopa.it/terms-of-service" target="_blank" rel="noopener noreferrer">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 text-md-start text-center">
+                    <span class="footer-heading text-uppercase">Seguici su</span>
+                    <ul class="social-footer justify-content-md-start justify-content-center">
+                        <li>
+                            <a href="https://www.linkedin.com/company/pagopa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.threads.net/@pagopaspa" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/pagopaspa/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://medium.com/pagopa-spa" target="_blank" rel="noopener noreferrer" aria-label="Medium">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="footer-menu">
+                        <li><a aria-label="Vai al link: Accessibilità" href="https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e" target="_blank" rel="noopener noreferrer">Accessibilità</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <div class="footer-info__content">
+                <p>
+                    <strong>PagoPA S.p.A.</strong> — società per azioni con socio unico - capitale sociale di euro 1,000,000 interamente versato - sede legale in Roma, Piazza Colonna 370,<br class="d-none d-md-inline">
+                    CAP 00187 - n. di iscrizione a Registro Imprese di Roma, CF e P.IVA 15376371009
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Logica interattiva: pannello indice e apertura automatica degli accordion -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleBtn = document.getElementById('toggleIndexBtn');
+            const closeBtn = document.getElementById('closeIndexBtn');
+            const indexPanel = document.getElementById('indexPanel');
+
+            function openIndex() {
+                indexPanel.classList.add('is-open');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeIndex() {
+                indexPanel.classList.remove('is-open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            toggleBtn.addEventListener('click', function () {
+                if (indexPanel.classList.contains('is-open')) {
+                    closeIndex();
+                } else {
+                    openIndex();
+                }
+            });
+
+            closeBtn.addEventListener('click', closeIndex);
+
+            // Chiudi il pannello cliccando fuori
+            document.addEventListener('click', function (event) {
+                if (
+                    indexPanel.classList.contains('is-open') &&
+                    !indexPanel.contains(event.target) &&
+                    !toggleBtn.contains(event.target)
+                ) {
+                    closeIndex();
+                }
+            });
+
+            // Funzione per aprire l'accordion corrispondente e scorrere alla sezione
+            function navigateToSection(targetId) {
+                const targetItem = document.querySelector(targetId);
+                if (!targetItem) return;
+
+                const collapseEl = targetItem.querySelector('.accordion-collapse');
+                if (collapseEl) {
+                    const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+                    bsCollapse.show();
+                }
+
+                // Attendi un breve istante per l'animazione di apertura prima dello scroll
+                setTimeout(function () {
+                    targetItem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            }
+
+            // Gestione click sulle voci dell'indice
+            document.querySelectorAll('.index-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    navigateToSection(targetId);
+                    closeIndex();
+                });
+            });
+
+            // Gestione click sui link interni nel testo (es. "Avviso Cookie")
+            document.querySelectorAll('.internal-section-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    navigateToSection(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
