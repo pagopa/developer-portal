@@ -26,6 +26,7 @@ import QualtricsIntercept from '../../components/atoms/QualtricsIntercept/Qualtr
 import MixpanelInit from '@/components/atoms/Mixpanel/MixpanelInit';
 import { UserProvider } from '@/helpers/user.helper';
 import { browserEnv } from '@/browserConfig';
+import ConsentUpdateModal from '@/components/organisms/ConsentUpdateModal/ConsentUpdateModal';
 
 const {
   baseUrl,
@@ -111,6 +112,7 @@ export default async function RootLayout({
             />
             <AuthProvider>
               <UserProvider>
+                <ConsentUpdateModal />
                 {qualtricsFeatureFlag === 'true' && (
                   <QualtricsIntercept webinars={webinars} />
                 )}
